@@ -4,6 +4,37 @@ Before you send a single paper, you need to know two things: what kind of claim 
 
 **By the end of this module** you will be able to tell cashless from reimbursement and a network hospital from a non-network one, say what a policy usually pays for, and know what happens when a patient switches from cashless to reimbursement.
 
+### Key words
+
+| Word | What it means |
+| --- | --- |
+| Insurer | The insurance company. It issues the policy and pays the approved amount |
+| Insured | The person the policy covers. When a covered person is admitted, the patient is the insured |
+| Proposer (policyholder) | The person in whose name the policy is taken. Can be the insured or another family member |
+| TPA | Third Party Administrator. Receives the hospital's requests and documents and processes them for the insurer. Some insurers do this themselves, without a TPA |
+| Pre-auth (pre-authorisation) | The hospital's request, sent at admission, asking the insurer to agree in advance to pay for the treatment. It goes with the Preauth Form (Part A), the patient's documents and the doctor's notes |
+| Approval | The insurer's reply: "we will pay up to this amount". It can be the Initial Approval, an enhancement approval or the Final Approval |
+| Query | Instead of approving, the insurer asks for more papers or details |
+| Denial | The insurer refuses the cashless request |
+
+<div class="chain">
+<div class="node"><b>Patient</b><span>The insured</span></div>
+<div class="node"><b>Hospital desk</b><span>Sends the pre-auth</span></div>
+<div class="node"><b>TPA</b><span>Processes it</span></div>
+<div class="node end"><b>Insurer</b><span>Approves and pays</span></div>
+</div>
+<div class="chain-legend"><span class="up">Pre-auth and documents travel this way &rarr;</span><span class="down">&larr; Approval, query or denial comes back</span></div>
+
+```check
+? Who pays the approved amount to the hospital?
+- The TPA
+- The insured
++ The insurer
+- The hospital desk
+= The insurer is the insurance company. The TPA only processes the request for it.
+! The TPA is the middle office. Who stands behind it?
+```
+
 ### What a health policy is
 
 | Term | What it means |
