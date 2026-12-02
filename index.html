@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Learning Desk</title>
-  <link rel="stylesheet" href="css/style.css?v=20261202i">
+  <link rel="stylesheet" href="css/style.css?v=20261202j">
 </head>
 <body>
   <header class="masthead">
@@ -70,10 +70,10 @@
     <p id="loading" class="loading">Loading...</p>
   </div>
 
-  <script src="js/config.js?v=20261202i"></script>
-  <script src="js/mock.js?v=20261202i"></script>
-  <script src="js/api.js?v=20261202i"></script>
-  <script src="js/app.js?v=20261202i"></script>
+  <script src="js/config.js?v=20261202j"></script>
+  <script src="js/mock.js?v=20261202j"></script>
+  <script src="js/api.js?v=20261202j"></script>
+  <script src="js/app.js?v=20261202j"></script>
   <script>
     (function () {
       var $ = function (id) { return document.getElementById(id); };
@@ -227,6 +227,12 @@
         return t && sectionOf(req) !== g.key ? "Opens after " + t.title : "Ahead";
       }
 
+      // Which tracks this person has folded or opened, kept on this device.
+      function foldKey() { return "nabh.fold." + (Api.getName() || ""); }
+      function foldState() {
+        try { return JSON.parse(localStorage.getItem(foldKey())) || {}; } catch (e) { return {}; }
+      }
+
       function renderGroups(items) {
         var wrap = $("groups");
         wrap.innerHTML = "";
@@ -250,16 +256,20 @@
             : mode === "ahead" ? "<span class='label muted'>" + App.escapeHtml(aheadNote(g)) + "</span>"
             : "<span class='label'>" + g.done + " of " + g.items.length + " completed</span>";
 
-          var section;
-          if (mode === "done") {
-            section = document.createElement("details");
-            section.className = "track is-done";
-            section.innerHTML = "<summary class='track-head'>" + head + "<span class='track-right'>" + count + "<span class='chev' aria-hidden='true'></span></span></summary>";
-          } else {
-            section = document.createElement("section");
-            section.className = "track" + (mode === "ahead" ? " is-ahead" : "");
-            section.innerHTML = "<header class='track-head'>" + head + count + "</header>";
-          }
+          // Every track folds. A finished track starts folded, the others
+          // open; a track the person folded or opened stays that way.
+          var section = document.createElement("details");
+          section.className = "track" + (mode === "done" ? " is-done" : mode === "ahead" ? " is-ahead" : "");
+          section.innerHTML = "<summary class='track-head'>" + head + "<span class='track-right'>" + count + "<span class='chev' aria-hidden='true'></span></span></summary>";
+          var saved = foldState()[g.key];
+          section.open = saved === undefined ? mode !== "done" : saved;
+          // Save only what the person chose (a click or Enter/Space on the
+          // heading), not the open/closed state set while drawing the page.
+          section.querySelector("summary").addEventListener("click", function () {
+            var st = foldState();
+            st[g.key] = !section.open;   // the state it is about to switch to
+            localStorage.setItem(foldKey(), JSON.stringify(st));
+          });
 
           if (mode === "ahead") {
             // First module clear, every other module blurred behind it.
