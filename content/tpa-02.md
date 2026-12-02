@@ -1,4 +1,4 @@
-# TPA 2: The Preauth File
+# TPA 3: The Preauth File
 
 The Preauth is the first request the desk sends, at admission. A complete Preauth file gets the Initial Approval moving. A file with a missing paper or a wrong spelling comes back as a query, and the patient waits.
 

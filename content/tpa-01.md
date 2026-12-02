@@ -1,8 +1,18 @@
-# TPA 1: How a Cashless Case Moves
+# TPA 2: How a Cashless Case Moves
 
 In a cashless case the patient does not pay the hospital bill up front. The hospital's insurance desk asks for approval, and the insurance company pays the hospital directly for what it approves. Every approval depends on the papers the desk sends, so the desk decides how smoothly a case goes.
 
 **By the end of this module** you will know who is involved in a cashless case, the three kinds of approval, the three ways a case can go after the first approval, and the three types of discharge.
+
+### Quick recall
+
+```check
+? Cashless is possible only at which kind of hospital?
+- Any hospital
++ A network (empanelled) hospital
+- A non-network hospital
+= Cashless needs an agreement between the hospital and the insurer or TPA. Everywhere else it is reimbursement.
+```
 
 ### Who is involved
 
@@ -61,7 +71,7 @@ Every cashless case takes one of three paths once the Initial Approval has come.
 <div><span class="tag">Path 3</span><b>Referral</b><span>The patient is referred to another hospital, for any reason.</span></div>
 </div>
 
-Each path needs its own set of documents. Module TPA 3 covers them.
+Each path needs its own set of documents. Module TPA 4 covers them.
 
 ```check
 ? The patient's bill stays within the approved amount and the doctor discharges them. Which case is this?
@@ -97,10 +107,10 @@ Know which type of discharge it is before you send the file.
 The checklist this track teaches follows the case from start to finish.
 
 <div class="flow">
-<div class="step"><b>At admission</b><span>Collect the documents and send the Preauth (TPA 2)</span></div>
-<div class="step"><b>During the stay</b><span>Ask for enhancement when the bill grows (TPA 3)</span></div>
-<div class="step"><b>At discharge or referral</b><span>Send the right file for final approval (TPA 3)</span></div>
-<div class="step end"><b>Throughout</b><span>Explain money, consent and documents to the patient (TPA 4)</span></div>
+<div class="step"><b>At admission</b><span>Collect the documents and send the Preauth (TPA 3)</span></div>
+<div class="step"><b>During the stay</b><span>Ask for enhancement when the bill grows (TPA 4)</span></div>
+<div class="step"><b>At discharge or referral</b><span>Send the right file for final approval (TPA 4)</span></div>
+<div class="step end"><b>Throughout</b><span>Explain money, consent and documents to the patient (TPA 5)</span></div>
 </div>
 
 > [!win] Explain who the proposer is, name the three approvals in order, tell the three case types apart, and tell DOPR from LAMA.

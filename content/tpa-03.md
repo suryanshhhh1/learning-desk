@@ -1,4 +1,4 @@
-# TPA 3: Enhancement, Discharge and Referral
+# TPA 4: Enhancement, Discharge and Referral
 
 Once the Initial Approval has come, the case takes one of three paths: enhancement, direct discharge or referral. Each path has its own documents and its own checks. Sending the wrong set, or a set with one mismatched name, means the final approval waits.
 

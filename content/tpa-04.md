@@ -1,4 +1,4 @@
-# TPA 4: The Patient, Money and Paperwork
+# TPA 5: The Patient, Money and Paperwork
 
 Most arguments at the insurance desk are not about medicine. They are about waiting, paying, refunds and who gets which paper. If the patient hears the rules at the start, they are far less likely to argue at the end.
 

@@ -34,6 +34,8 @@ window.MockBackend = (function () {
     [5, "M5-Q02", "A patient is awake during a caesarean section. Which anaesthesia was most likely used?", "General anaesthesia", "Local anaesthesia", "Spinal anaesthesia", "Sedation", "C", "Spinal anaesthesia numbs the body below the waist while the patient stays awake."],
     [5, "M5-Q03", "What is the difference between disinfection and sterilisation?", "They are the same", "Sterilisation kills all germs including spores, disinfection kills most germs", "Disinfection kills all germs, sterilisation kills most", "Sterilisation only removes visible dirt", "B", "Disinfection kills most germs. Sterilisation, for example by autoclave, kills all germs including spores."],
     // TPA track (test data for local previews only)
+    [19, "TPA0-Q01", "Where is cashless possible?", "Any hospital", "Only at network hospitals", "Only at non-network hospitals", "Nowhere", "B", "Cashless needs a network (empanelled) hospital."],
+    [19, "TPA0-Q02", "In reimbursement, who pays the hospital?", "The patient, in full", "The insurer", "The TPA", "Nobody", "A", "The patient pays and is paid back by the insurer."],
     [15, "T1-Q01", "Which approval comes at discharge or referral?", "Initial Approval", "Final Approval", "Enhancement", "Preauth", "B", "The Final Approval comes at discharge or referral."],
     [15, "T1-Q02", "In LAMA, the patient:", "Leaves against medical advice", "Is discharged normally", "Is referred", "Asks to stay longer", "A", "LAMA is Leave Against Medical Advice."],
     [16, "T2-Q01", "Which LSCS paper is mandatory?", "Policy copy", "USG report", "PAN card of the doctor", "Referral letter", "B", "The USG report is mandatory for LSCS."],

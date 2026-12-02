@@ -641,3 +641,16 @@ button, a, .option { -webkit-tap-highlight-color: transparent; }
 
 td.yes { text-align: center; color: var(--green-700); font-weight: 700; }
 td.no { text-align: center; color: var(--disabled); }
+
+/* Three-column coverage grid (usually covered / depends / usually not) */
+.cover3 { display: grid; gap: 10px; margin: 16px 0 22px; }
+@media (min-width: 720px) { .cover3 { grid-template-columns: repeat(3, 1fr); } }
+.cover3 > div { border: 1px solid var(--rule); border-radius: var(--radius); padding: 12px 14px; }
+.cover3 .yes { background: var(--green-100); }
+.cover3 .maybe { background: var(--blue-50); }
+.cover3 .no { background: #FBF3F2; }
+.cover3 h4 { margin: 0 0 8px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.cover3 ul { margin: 0; padding-left: 18px; font-size: 15px; }
+.cover3 li { margin-bottom: 6px; }
+.split2 .flow { margin: 4px 0 0; }
+.split2 .flow .step:last-child { margin-bottom: 0; }

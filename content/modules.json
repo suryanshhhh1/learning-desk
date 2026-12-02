@@ -129,6 +129,15 @@
       "track": "nabh"
     },
     {
+      "id": 19,
+      "track": "tpa",
+      "part": "Cashless Desk",
+      "title": "Insurance Basics for the Desk",
+      "file": "tpa-basics.md",
+      "published": true,
+      "questionsPerTest": 10
+    },
+    {
       "id": 15,
       "track": "tpa",
       "part": "Cashless Desk",
