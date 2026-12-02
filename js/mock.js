@@ -13,7 +13,7 @@ window.MockBackend = (function () {
 
   // Same defaults as the Settings tab. Can be overridden for testing with
   //   localStorage.setItem("nabh.mock.settings", '{"minSecondsPerSection":3}')
-  var DEFAULT_SETTINGS = { passPercent: 85, minSecondsPerSection: 20, adminEmail: "admin@example.com" };
+  var DEFAULT_SETTINGS = { passPercent: 80, minSecondsPerSection: 20, adminEmail: "admin@example.com" };
 
   // A few sample questions per module (same as setup() in Code.gs).
   var QUESTIONS = [

@@ -669,3 +669,28 @@ td.no { text-align: center; color: var(--disabled); }
   .chain { grid-template-columns: 1fr 1fr; }
   .chain .node:nth-child(2)::after { display: none; }
 }
+
+/* ---------- Track states on the dashboard ---------- */
+details.track > summary { list-style: none; cursor: pointer; }
+details.track > summary::-webkit-details-marker { display: none; }
+details.track.is-done > summary.track-head { margin-bottom: 0; padding-bottom: 14px; }
+details.track.is-done[open] > summary.track-head { margin-bottom: 18px; }
+details.track.is-done h2 { color: var(--muted); }
+.track-done { color: var(--green-700); white-space: nowrap; }
+.track-head .chev { width: 10px; height: 10px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); margin: 0 4px 10px 0; flex: none; transition: transform .2s; }
+details[open] > summary .chev { transform: rotate(-135deg); margin-bottom: 4px; }
+details.track > summary:focus-visible { outline: 2px solid var(--blue-700); outline-offset: 4px; }
+
+.track.is-ahead { position: relative; }
+.peek-grid { position: relative; }
+.peek-grid .mod.peek { filter: blur(3px) grayscale(.4); opacity: .55; pointer-events: none; user-select: none; }
+.peek-grid::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 35%;
+  background: linear-gradient(to right, rgba(244,243,239,0), var(--paper)); pointer-events: none;
+}
+@media (max-width: 719px) { .peek-grid .mod:nth-child(3) { display: none; } .peek-grid::after { width: 45%; } }
+.peek-note { margin: -28px 0 40px; }
+@media (prefers-reduced-motion: reduce) { .track-head .chev { transition: none; } }
+.track-right { display: flex; align-items: center; gap: 14px; }
+.track-right .chev { margin: 0 4px 4px 0; }
+details[open] > summary .track-right .chev { margin: 6px 4px 0 0; }

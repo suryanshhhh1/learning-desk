@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Learning Desk</title>
-  <link rel="stylesheet" href="css/style.css?v=20261202e">
+  <link rel="stylesheet" href="css/style.css?v=20261202g">
 </head>
 <body>
   <header class="masthead">
@@ -53,7 +53,7 @@
         </div>
         <div class="card blue-50">
           <div class="card-top label"><span>Pass mark</span><span>Every test</span></div>
-          <p class="big-num" id="passNum">85%</p>
+          <p class="big-num" id="passNum">80%</p>
         </div>
         <div class="card ink wide">
           <div class="card-top label"><span>Next up</span><span id="nextMeta"></span></div>
@@ -69,10 +69,10 @@
     <p id="loading" class="loading">Loading...</p>
   </div>
 
-  <script src="js/config.js?v=20261202e"></script>
-  <script src="js/mock.js?v=20261202e"></script>
-  <script src="js/api.js?v=20261202e"></script>
-  <script src="js/app.js?v=20261202e"></script>
+  <script src="js/config.js?v=20261202g"></script>
+  <script src="js/mock.js?v=20261202g"></script>
+  <script src="js/api.js?v=20261202g"></script>
+  <script src="js/app.js?v=20261202g"></script>
   <script>
     (function () {
       var $ = function (id) { return document.getElementById(id); };
@@ -129,7 +129,7 @@
         var items = App.moduleStatuses(manifest.modules, res.progress);
         var done = items.filter(function (i) { return i.status === "completed"; }).length;
         var total = items.length;
-        var passPct = (res.settings && res.settings.passPercent) || 85;
+        var passPct = (res.settings && res.settings.passPercent) || 80;
 
         document.title = (manifest.siteTitle || "Learning Desk") + " / " + manifest.programTitle;
         $("brandTitle").textContent = manifest.siteTitle || "Learning Desk";
@@ -180,46 +180,96 @@
         return null;
       }
 
-      // Module cards: one section per track (NABH Work, TPA Work), and
-      // inside it one group per "part" from modules.json.
+      // Module cards, in three tracks (modules.json "sections": Hospital
+      // Basics, NABH, TPA), each split into its "part" groups.
+      //   - A finished track folds up into one line that can be opened.
+      //   - The track being worked on is shown in full.
+      //   - A later track not started yet shows only a blurred glimpse of
+      //     its first few modules, so the end of the course stays hidden.
       var manifestRef = null;
+      function sectionOf(mod) { return mod.section || App.trackOf(mod); }
+
+      function hasStarted(i) {
+        return i.status === "completed" || i.status === "testReady" ||
+          Number(i.progress && i.progress.attempts) > 0 ||
+          App.getReadState(i.module.id).maxSeen >= 0;
+      }
+
       function renderGroups(items) {
         var wrap = $("groups");
         wrap.innerHTML = "";
-        var tracks = [];
+        var order = Object.keys(manifestRef.sections || {});
         items.forEach(function (i) {
-          var t = App.trackOf(i.module);
-          if (tracks.indexOf(t) === -1) tracks.push(t);
+          if (order.indexOf(sectionOf(i.module)) === -1) order.push(sectionOf(i.module));
         });
+        var groups = order.map(function (key) {
+          var list = items.filter(function (i) { return sectionOf(i.module) === key; });
+          var done = list.filter(function (i) { return i.status === "completed"; }).length;
+          return { key: key, info: (manifestRef.sections || {})[key] || { title: key }, items: list, done: done, complete: list.length > 0 && done === list.length };
+        }).filter(function (g) { return g.items.length; });
+        var current = groups.findIndex(function (g) { return !g.complete; });
 
-        tracks.forEach(function (t) {
-          var inTrack = items.filter(function (i) { return App.trackOf(i.module) === t; });
-          var info = (manifestRef.tracks || {})[t] || {};
-          var done = inTrack.filter(function (i) { return i.status === "completed"; }).length;
-          var section = document.createElement("section");
-          section.className = "track";
-          section.innerHTML = "<header class='track-head'><div><p class='label muted'>" + App.escapeHtml(info.kicker || "") + "</p><h2>" +
-            App.escapeHtml(info.title || t) + "</h2>" + (info.blurb ? "<p class='small muted'>" + App.escapeHtml(info.blurb) + "</p>" : "") +
-            "</div><span class='label'>" + done + " of " + inTrack.length + " completed</span></header>";
+        groups.forEach(function (g, gi) {
+          var mode = g.complete ? "done" : (gi > current && !g.items.some(hasStarted) ? "ahead" : "full");
+          var head = "<div><p class='label muted'>" + App.escapeHtml(g.info.kicker || "") + "</p><h2>" +
+            App.escapeHtml(g.info.title) + "</h2>" + (g.info.blurb && mode !== "done" ? "<p class='small muted'>" + App.escapeHtml(g.info.blurb) + "</p>" : "") + "</div>";
+          var count = mode === "done" ? "<span class='label track-done'>&#10003; All " + g.items.length + " completed</span>"
+            : mode === "ahead" ? "<span class='label muted'>Ahead</span>"
+            : "<span class='label'>" + g.done + " of " + g.items.length + " completed</span>";
+
+          var section;
+          if (mode === "done") {
+            section = document.createElement("details");
+            section.className = "track is-done";
+            section.innerHTML = "<summary class='track-head'>" + head + "<span class='track-right'>" + count + "<span class='chev' aria-hidden='true'></span></span></summary>";
+          } else {
+            section = document.createElement("section");
+            section.className = "track" + (mode === "ahead" ? " is-ahead" : "");
+            section.innerHTML = "<header class='track-head'>" + head + count + "</header>";
+          }
+
+          if (mode === "ahead") {
+            // First module clear, the next two blurred, the rest not shown.
+            var grid = document.createElement("div");
+            grid.className = "grid peek-grid";
+            g.items.slice(0, 3).forEach(function (item, k) {
+              var c = card(item);
+              if (k > 0) {
+                c.classList.add("peek");
+                c.setAttribute("aria-hidden", "true");
+                c.tabIndex = -1;
+              }
+              grid.appendChild(c);
+            });
+            var note = document.createElement("p");
+            note.className = "peek-note label muted";
+            note.textContent = "More opens up as you go";
+            section.appendChild(grid);
+            section.appendChild(note);
+            wrap.appendChild(section);
+            return;
+          }
 
           var parts = [];
-          inTrack.forEach(function (i) {
+          g.items.forEach(function (i) {
             var p = i.module.part || "Modules";
             if (parts.indexOf(p) === -1) parts.push(p);
           });
           parts.forEach(function (part, pi) {
-            var inPart = inTrack.filter(function (i) { return (i.module.part || "Modules") === part; });
-            var head = document.createElement("div");
-            head.className = "group-head";
-            var first = App.numberInTrack(manifestRef.modules, inPart[0].module);
-            var last = App.numberInTrack(manifestRef.modules, inPart[inPart.length - 1].module);
-            head.innerHTML = "<h3>" + App.escapeHtml(part) + "</h3><span class='label muted'>" +
-              (parts.length > 1 ? "Part " + (pi + 1) + " / " : "") + pad(first) + (last !== first ? "-" + pad(last) : "") + "</span>";
-            var grid = document.createElement("div");
-            grid.className = "grid";
-            inPart.forEach(function (item) { grid.appendChild(card(item)); });
-            section.appendChild(head);
-            section.appendChild(grid);
+            var inPart = g.items.filter(function (i) { return (i.module.part || "Modules") === part; });
+            if (parts.length > 1) {
+              var ph = document.createElement("div");
+              ph.className = "group-head";
+              var first = App.numberInTrack(manifestRef.modules, inPart[0].module);
+              var last = App.numberInTrack(manifestRef.modules, inPart[inPart.length - 1].module);
+              ph.innerHTML = "<h3>" + App.escapeHtml(part) + "</h3><span class='label muted'>Part " + (pi + 1) + " / " +
+                pad(first) + (last !== first ? "-" + pad(last) : "") + "</span>";
+              section.appendChild(ph);
+            }
+            var pg = document.createElement("div");
+            pg.className = "grid";
+            inPart.forEach(function (item) { pg.appendChild(card(item)); });
+            section.appendChild(pg);
           });
           wrap.appendChild(section);
         });

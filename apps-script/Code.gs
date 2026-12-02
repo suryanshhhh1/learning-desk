@@ -23,7 +23,7 @@ var TABS = {
 
 // Default values written to the Settings tab by setup().
 var DEFAULT_SETTINGS = [
-  ['passPercent', 85],
+  ['passPercent', 80],
   ['adminEmail', 'hboy7114@gmail.com'],
   ['minSecondsPerSection', 20],
   // Time allowed for a test: this many seconds for each question.
@@ -220,7 +220,7 @@ function submitTest(name, attemptId, answers) {
   var moduleId = Number(att.moduleId);
   var mod = getModule(moduleId) || { id: moduleId, title: '' };
   var settings = getSettings();
-  var passPercent = Number(settings.passPercent) || 85;
+  var passPercent = Number(settings.passPercent) || 80;
 
   // Grade on the server.
   var bankById = {};

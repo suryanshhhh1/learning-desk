@@ -45,7 +45,7 @@ Until step 3 below is done the site runs in test mode (`MOCK = true`), where eve
 Everything is in the Google Sheet, so no code changes are needed.
 
 - **PIN:** in the **Users** tab, change the value in the `pin` column. Change `0000` before she starts.
-- **Pass mark:** in the **Settings** tab, change `passPercent` (default 85).
+- **Pass mark:** in the **Settings** tab, change `passPercent` (default 80).
 - **Admin email:** in the **Settings** tab, change `adminEmail`.
 - **Wait time per screen:** each screen waits 1 second for every 4 words on it. `minSecondsPerSection` in the **Settings** tab (default 20) is the shortest wait for any screen. The 4 words per second is `WORDS_PER_SECOND` in `js/config.js`.
 - **Test timer:** each test allows `secondsPerQuestion` (Settings tab, default 60) for every question, so 10 questions get 10 minutes. When time runs out the answers are submitted as they are. Reloading the page keeps the same questions and clock. Answers that arrive more than 30 seconds late are marked `FAIL (late)`.
