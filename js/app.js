@@ -55,7 +55,7 @@ window.App = (function () {
 
     return modules.map(function (mod) {
       var p = byId[mod.id] || {};
-      var before = previousInTrack(modules, mod);
+      var before = requiredBefore(modules, mod);
       var prev = before ? byId[before.id] || {} : null;
       var status;
       if (!mod.published) status = "comingSoon";
@@ -80,6 +80,13 @@ window.App = (function () {
     var list = trackModules(modules, mod);
     var i = list.findIndex(function (m) { return m.id === mod.id; });
     return i > 0 ? list[i - 1] : null;
+  }
+
+  // The module that must be passed before this one opens: the one named in
+  // "requires" in modules.json, otherwise the one before it in its track.
+  function requiredBefore(modules, mod) {
+    if (mod.requires) return modules.find(function (m) { return m.id === Number(mod.requires); }) || null;
+    return previousInTrack(modules, mod);
   }
 
   // Number of a module within its track, from 1.
@@ -160,6 +167,7 @@ window.App = (function () {
     moduleStatuses: moduleStatuses,
     trackOf: trackOf,
     previousInTrack: previousInTrack,
+    requiredBefore: requiredBefore,
     numberInTrack: numberInTrack,
     modLabel: modLabel,
     getReadState: getReadState,

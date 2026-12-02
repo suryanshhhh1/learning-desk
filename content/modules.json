@@ -150,7 +150,8 @@
       "title": "Insurance Basics for the Desk",
       "file": "tpa-basics.md",
       "published": true,
-      "questionsPerTest": 10
+      "questionsPerTest": 10,
+      "requires": 5
     },
     {
       "id": 15,

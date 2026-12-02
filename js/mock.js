@@ -89,7 +89,7 @@ window.MockBackend = (function () {
   // Same rule as Code.gs: module 1, or the previous module passed. Unpublished is always locked.
   function isUnlocked(db, name, mod) {
     if (!mod || !mod.published) return false;
-    var before = App.previousInTrack(manifestCache.modules, mod);
+    var before = App.requiredBefore(manifestCache.modules, mod);
     if (!before) return true;
     var prev = db.progress.find(function (p) { return p.name === name && p.moduleId === before.id; });
     return !!(prev && prev.passed);

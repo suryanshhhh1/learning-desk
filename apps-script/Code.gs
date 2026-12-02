@@ -372,12 +372,14 @@ function sendResultEmail(settings, name, mod, correct, total, scorePct, passed, 
 // Rules
 // =============================================================
 
-// The first module of each track is unlocked. Any other module is unlocked
-// when the module before it in the same track is passed. An unpublished
-// module is always locked.
+// A module opens when the module before it in its track is passed, or,
+// if modules.json gives it "requires", when that module is passed (the
+// first TPA module requires the last Hospital Basics module). The first
+// module of a track with no "requires" is open. An unpublished module is
+// always locked.
 function isUnlocked(name, mod) {
   if (!mod || !mod.published) return false;
-  var before = previousInTrack(mod);
+  var before = mod.requires ? getModule(Number(mod.requires)) : previousInTrack(mod);
   if (!before) return true;
   var prev = findProgress(name, Number(before.id));
   return !!(prev && isTrue(prev.passed));

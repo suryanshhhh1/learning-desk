@@ -694,3 +694,15 @@ details.track > summary:focus-visible { outline: 2px solid var(--blue-700); outl
 .track-right { display: flex; align-items: center; gap: 14px; }
 .track-right .chev { margin: 0 4px 4px 0; }
 details[open] > summary .track-right .chev { margin: 6px 4px 0 0; }
+
+/* "Next up" choice between tracks (after Hospital Basics) */
+.choice { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; margin-top: 4px; }
+.choice-opt {
+  display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--ink);
+  background: var(--blue-100); border: 1px solid var(--blue-300); border-radius: 8px; padding: 10px 12px; min-height: 44px;
+}
+.choice-opt:hover { background: var(--white); }
+.choice-opt:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.choice-opt .label { color: var(--blue-700); }
+.choice-opt b { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.1; }
+.choice-opt .small { font-size: 13px; color: var(--muted); line-height: 1.3; }
