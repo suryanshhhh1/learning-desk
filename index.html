@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Learning Desk</title>
-  <link rel="stylesheet" href="css/style.css?v=20261202h">
+  <link rel="stylesheet" href="css/style.css?v=20261202i">
 </head>
 <body>
   <header class="masthead">
@@ -70,10 +70,10 @@
     <p id="loading" class="loading">Loading...</p>
   </div>
 
-  <script src="js/config.js?v=20261202h"></script>
-  <script src="js/mock.js?v=20261202h"></script>
-  <script src="js/api.js?v=20261202h"></script>
-  <script src="js/app.js?v=20261202h"></script>
+  <script src="js/config.js?v=20261202i"></script>
+  <script src="js/mock.js?v=20261202i"></script>
+  <script src="js/api.js?v=20261202i"></script>
+  <script src="js/app.js?v=20261202i"></script>
   <script>
     (function () {
       var $ = function (id) { return document.getElementById(id); };
@@ -243,7 +243,7 @@
 
         groups.forEach(function (g, gi) {
           var allLocked = g.items.every(function (i) { return i.status === "locked" || i.status === "comingSoon"; });
-          var mode = g.complete ? "done" : (allLocked && !g.items.some(hasStarted) ? "ahead" : "full");
+          var mode = g.complete ? "done" : (allLocked ? "ahead" : "full");
           var head = "<div><p class='label muted'>" + App.escapeHtml(g.info.kicker || "") + "</p><h2>" +
             App.escapeHtml(g.info.title) + "</h2>" + (g.info.blurb && mode !== "done" ? "<p class='small muted'>" + App.escapeHtml(g.info.blurb) + "</p>" : "") + "</div>";
           var count = mode === "done" ? "<span class='label track-done'>&#10003; All " + g.items.length + " completed</span>"
@@ -262,10 +262,10 @@
           }
 
           if (mode === "ahead") {
-            // First module clear, the next two blurred, the rest not shown.
+            // First module clear, every other module blurred behind it.
             var grid = document.createElement("div");
             grid.className = "grid peek-grid";
-            g.items.slice(0, 3).forEach(function (item, k) {
+            g.items.forEach(function (item, k) {
               var c = card(item);
               if (k > 0) {
                 c.classList.add("peek");

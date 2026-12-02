@@ -4,7 +4,7 @@
   "modules": [
     {
       "id": 1,
-      "track": "nabh",
+      "track": "basics",
       "section": "basics",
       "part": "Healthcare Basics",
       "title": "How a Hospital Works",
@@ -14,7 +14,7 @@
     },
     {
       "id": 2,
-      "track": "nabh",
+      "track": "basics",
       "section": "basics",
       "part": "Healthcare Basics",
       "title": "Patient Records and Numbers",
@@ -24,7 +24,7 @@
     },
     {
       "id": 3,
-      "track": "nabh",
+      "track": "basics",
       "section": "basics",
       "part": "Healthcare Basics",
       "title": "Medical Language",
@@ -34,7 +34,7 @@
     },
     {
       "id": 4,
-      "track": "nabh",
+      "track": "basics",
       "section": "basics",
       "part": "Healthcare Basics",
       "title": "Medicines",
@@ -44,7 +44,7 @@
     },
     {
       "id": 5,
-      "track": "nabh",
+      "track": "basics",
       "section": "basics",
       "part": "Healthcare Basics",
       "title": "Surgery, Anaesthesia and Critical Care",
@@ -60,7 +60,8 @@
       "title": "What NABH Is",
       "file": "module-06.md",
       "published": true,
-      "questionsPerTest": 10
+      "questionsPerTest": 10,
+      "requires": 5
     },
     {
       "id": 7,
@@ -195,17 +196,14 @@
     }
   ],
   "tracks": {
+    "basics": {
+      "short": "Basics"
+    },
     "nabh": {
-      "title": "NABH Work",
-      "short": "Module",
-      "kicker": "Track 1",
-      "blurb": "Hospital basics and the NABH Entry Level standards."
+      "short": "NABH"
     },
     "tpa": {
-      "title": "TPA Work",
-      "short": "TPA",
-      "kicker": "Track 2",
-      "blurb": "The cashless desk: what to collect, check and send at each stage."
+      "short": "TPA"
     }
   },
   "sections": {

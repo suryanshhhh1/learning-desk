@@ -1,4 +1,4 @@
-# Module 6: What NABH Is
+# NABH 1: What NABH Is
 
 NABH is the national body that checks whether a hospital follows a fixed set of quality and safety standards. A hospital that meets them receives a certificate or accreditation for a fixed period. Most of our clients are applying for the Entry Level Certification, 2nd Edition, which came into effect in January 2026.
 
@@ -17,7 +17,7 @@ These three words are often mixed up. They are different things.
 | What it checks | That the hospital meets the legal minimum | That the hospital follows quality and safety systems every day |
 | Examples | Clinical establishment registration, fire NOC, BMW authorisation | Entry Level Certification, Full Accreditation |
 
-NABH expects every licence to be valid. A hospital with an expired licence will not get certified. Module 12 covers the licences in detail.
+NABH expects every licence to be valid. A hospital with an expired licence will not get certified. NABH 7 covers the licences in detail.
 
 ### Programmes NABH runs
 
@@ -46,7 +46,7 @@ NABH has many programmes. The ones you will hear about most are:
 5. **Assessment.** NABH assessors visit the hospital. They read documents, check records, talk to staff and watch how work is done.
 6. **Non-conformities.** Gaps found by the assessors are listed. The hospital closes them with proof, within a set time.
 7. **Decision and certificate.** NABH reviews the report and awards the certificate.
-8. **Renewal.** The hospital applies again before the certificate ends. Each renewal cycle adds more objective elements, as Module 7 explains.
+8. **Renewal.** The hospital applies again before the certificate ends. Each renewal cycle adds more objective elements, as NABH 2 explains.
 
 ### Fees
 
@@ -64,7 +64,7 @@ A focus assessment, an extra visit to check specific gaps, costs Rs 15,000. Re-i
 
 ### Why hospitals apply
 
-- **Insurance:** many insurers and government schemes pay higher rates to NABH hospitals or require it for empanelment. Module 13 covers this.
+- **Insurance:** many insurers and government schemes pay higher rates to NABH hospitals or require it for empanelment. NABH 8 covers this.
 - **Patient trust:** the certificate shows patients that the hospital follows checked standards.
 - **Fewer errors:** written procedures, checks and reporting reduce mistakes in care.
 - **Better management:** the hospital gets data on infections, errors and complaints and can act on it.

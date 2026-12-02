@@ -1,4 +1,4 @@
-# Module 9: NABH Chapters in Plain Language, Part 2
+# NABH 4: NABH Chapters in Plain Language, Part 2
 
 This module covers the six chapters about running the hospital: IPC, PSQ, ROM, FMS, HRM and IMS. They hold 71 objective elements. Most of the documents, registers and trackers we prepare for clients come from these chapters.
 
@@ -9,7 +9,7 @@ This module covers the six chapters about running the hospital: IPC, PSQ, ROM, F
 | IPC.1 | The hospital runs an infection control programme with enough resources | Infection control committee and nurse, infection control manual, hand hygiene audits at least monthly, a wash basin or hand rub in every patient area, tracking of hospital acquired infections |
 | IPC.2 | Infection control is applied in support services | Kitchen, laundry, housekeeping and CSSD procedures, biomedical waste segregated by colour at the source and handed to an authorised vendor |
 
-Module 11 explains infection control and waste in more detail.
+NABH 6 explains infection control and waste in more detail.
 
 ### Chapter 6: Patient Safety and Quality Improvement (PSQ)
 
@@ -18,7 +18,7 @@ Module 11 explains infection control and waste in more detail.
 | PSQ.1 | The hospital runs a patient safety and quality programme | Quality committee meeting every month, incident reporting system, list of sentinel events, clinical audits |
 | PSQ.2 | Key indicators are measured to improve care | KPI register with a numerator, denominator and formula for each indicator, monthly data, action taken when a number gets worse |
 
-Module 10 explains these tools.
+NABH 5 explains these tools.
 
 ### Chapter 7: Responsibility of Management (ROM)
 

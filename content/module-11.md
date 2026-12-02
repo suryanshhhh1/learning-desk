@@ -1,4 +1,4 @@
-# Module 11: Infection Control, Biomedical Waste and Fire Safety
+# NABH 6: Infection Control, Biomedical Waste and Fire Safety
 
 These three subjects come up on every hospital visit. Assessors check them on the floor, so a hospital can lose marks here even when its documents are perfect. You do not need to practise them, but you need to know what correct looks like.
 

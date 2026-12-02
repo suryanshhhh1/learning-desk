@@ -684,11 +684,6 @@ details.track > summary:focus-visible { outline: 2px solid var(--blue-700); outl
 .track.is-ahead { position: relative; }
 .peek-grid { position: relative; }
 .peek-grid .mod.peek { filter: blur(3px) grayscale(.4); opacity: .55; pointer-events: none; user-select: none; }
-.peek-grid::after {
-  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 35%;
-  background: linear-gradient(to right, rgba(244,243,239,0), var(--paper)); pointer-events: none;
-}
-@media (max-width: 719px) { .peek-grid .mod:nth-child(3) { display: none; } .peek-grid::after { width: 45%; } }
 .peek-note { margin: -28px 0 40px; }
 @media (prefers-reduced-motion: reduce) { .track-head .chev { transition: none; } }
 .track-right { display: flex; align-items: center; gap: 14px; }

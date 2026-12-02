@@ -1,4 +1,4 @@
-# Module 8: NABH Chapters in Plain Language, Part 1
+# NABH 3: NABH Chapters in Plain Language, Part 1
 
 This module walks through the four chapters that follow the patient: AAC, COP, MOM and PRE. Together they hold 118 of the 189 objective elements. For each standard you get its meaning in simple words and what you will actually see in a compliant hospital.
 
@@ -35,7 +35,7 @@ COP is the largest chapter, with 10 standards and 44 objective elements. It asks
 
 ### Chapter 3: Management of Medication (MOM)
 
-MOM covers a medicine from the moment it is bought to the moment it is given. Module 4 gave you the vocabulary.
+MOM covers a medicine from the moment it is bought to the moment it is given. Basics 4 gave you the vocabulary.
 
 | Standard | In simple words | What you will see |
 | --- | --- | --- |

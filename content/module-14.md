@@ -1,6 +1,6 @@
-# Module 14: Reading a Hospital
+# NABH 9: Reading a Hospital
 
-This module is practical. You will visit a client hospital with a senior team member, walk through it with a checklist, and trace one patient file from admission to claim. The aim is to recognise on the floor what you have read in Modules 1 to 13.
+This module is practical. You will visit a client hospital with a senior team member, walk through it with a checklist, and trace one patient file from admission to claim. The aim is to recognise on the floor what you have read in the earlier modules.
 
 ### Before the visit
 

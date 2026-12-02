@@ -1,4 +1,4 @@
-# Module 5: Surgery, Anaesthesia and Critical Care
+# Basics 5: Surgery, Anaesthesia and Critical Care
 
 Surgery and ICU care carry the highest risk in a hospital and generate the largest claims. This module explains what happens in the operation theatre, the types of anaesthesia, the terms used in the ICU, and how instruments are made safe for use.
 

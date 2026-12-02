@@ -1,4 +1,4 @@
-# Module 7: How the Standards Are Organised
+# NABH 2: How the Standards Are Organised
 
 The Entry Level 2nd Edition has 10 chapters, 46 standards and 189 objective elements. Every gap list, task sheet and document we prepare for a client is arranged by these chapters and codes, so learning the structure lets you find your way through any NABH file.
 

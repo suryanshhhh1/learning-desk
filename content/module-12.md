@@ -1,4 +1,4 @@
-# Module 12: Licences and Statutory Compliance
+# NABH 7: Licences and Statutory Compliance
 
 A hospital needs many government licences, and NABH checks that each one is valid on the day of assessment. You already handle some of these. This module lists the common ones, tells you which hospitals need each, and shows where each sits in the NABH chapters.
 

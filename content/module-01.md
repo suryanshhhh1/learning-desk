@@ -1,4 +1,4 @@
-# Module 1: How a Hospital Works
+# Basics 1: How a Hospital Works
 
 A hospital is a group of departments, and each department does one job. A patient passes through several of them in a single visit. If you know the departments and the people in them, you can follow any hospital document you read.
 

@@ -105,7 +105,7 @@ So the first question for any insured patient is: is our hospital in the network
 - Pre-authorisation
 - Calibration
 = An empanelled or network hospital has an agreement with the insurer or TPA for cashless treatment.
-! You met this word in NABH Module 13.
+! You met this word in NABH 8.
 ```
 
 ```check

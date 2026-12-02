@@ -1,4 +1,4 @@
-# Module 13: TPA, Insurance and NABH
+# NABH 8: TPA, Insurance and NABH
 
 NABH status affects how much a hospital is paid and how easily its claims pass. The records that NABH asks a hospital to keep are the same records that insurers check before paying. This module joins your TPA work to everything you have learnt so far.
 
@@ -20,7 +20,7 @@ For PSU insurers (New India, United India, Oriental and National), empanelment a
 - **Private and PSU insurers:** insurers commonly look at NABH status when deciding whether to empanel a hospital and what tariff to agree. Accredited hospitals are generally in a stronger position to negotiate rates.
 - **Patient choice:** insured patients and corporate clients often prefer accredited hospitals.
 
-When you send an empanelment application, attach the NABH certificate if the hospital has one, along with the licences from Module 12.
+When you send an empanelment application, attach the NABH certificate if the hospital has one, along with the licences from NABH 7.
 
 ### The claim journey
 

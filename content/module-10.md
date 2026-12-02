@@ -1,4 +1,4 @@
-# Module 10: Quality and Safety Tools
+# NABH 5: Quality and Safety Tools
 
 A NABH hospital finds its own mistakes, studies why they happened and fixes the cause. It does this with a small set of tools: incident reporting, root cause analysis, CAPA, indicators, audits and patient feedback. Assessors ask staff about these tools more than anything else.
 

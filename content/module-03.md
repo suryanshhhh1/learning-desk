@@ -1,4 +1,4 @@
-# Module 3: Medical Language
+# Basics 3: Medical Language
 
 Medical documents use a fixed vocabulary and many short forms. Once you know how a doctor reaches a diagnosis and learn about 60 terms, most discharge summaries and claim papers become readable.
 
@@ -121,7 +121,7 @@ A prescription is the doctor's written order for medicines. Look for these parts
 5. Review date
 6. Doctor's name, registration number and signature
 
-The dose, frequency and route columns are explained in Module 4.
+The dose, frequency and route columns are explained in Basics 4.
 
 ### Check yourself
 
