@@ -12,7 +12,7 @@ Before you send a single paper, you need to know two things: what kind of claim 
 | Insured | The person the policy covers. When a covered person is admitted, the patient is the insured |
 | Proposer (policyholder) | The person in whose name the policy is taken. Can be the insured or another family member |
 | TPA | Third Party Administrator. Receives the hospital's requests and documents and processes them for the insurer. Some insurers do this themselves, without a TPA |
-| Pre-auth (pre-authorisation) | The hospital's request, sent at admission, asking the insurer to agree in advance to pay for the treatment. It goes with the Preauth Form (Part A), the patient's documents and the doctor's notes |
+| Pre-auth (pre-authorisation) | The hospital's request, sent before or at admission, asking the insurer to agree in advance to pay for the treatment. It goes with the Preauth Form (Part A), the patient's documents and the doctor's notes |
 | Approval | The insurer's reply: "we will pay up to this amount". It can be the Initial Approval, an enhancement approval or the Final Approval |
 | Query | Instead of approving, the insurer asks for more papers or details |
 | Denial | The insurer refuses the cashless request |
