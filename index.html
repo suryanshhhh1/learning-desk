@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Learning Desk</title>
-  <link rel="stylesheet" href="css/style.css?v=20261202j">
+  <link rel="stylesheet" href="css/style.css?v=20261202k">
 </head>
 <body>
   <header class="masthead">
@@ -70,10 +70,10 @@
     <p id="loading" class="loading">Loading...</p>
   </div>
 
-  <script src="js/config.js?v=20261202j"></script>
-  <script src="js/mock.js?v=20261202j"></script>
-  <script src="js/api.js?v=20261202j"></script>
-  <script src="js/app.js?v=20261202j"></script>
+  <script src="js/config.js?v=20261202k"></script>
+  <script src="js/mock.js?v=20261202k"></script>
+  <script src="js/api.js?v=20261202k"></script>
+  <script src="js/app.js?v=20261202k"></script>
   <script>
     (function () {
       var $ = function (id) { return document.getElementById(id); };
@@ -227,11 +227,8 @@
         return t && sectionOf(req) !== g.key ? "Opens after " + t.title : "Ahead";
       }
 
-      // Which tracks this person has folded or opened, kept on this device.
-      function foldKey() { return "nabh.fold." + (Api.getName() || ""); }
-      function foldState() {
-        try { return JSON.parse(localStorage.getItem(foldKey())) || {}; } catch (e) { return {}; }
-      }
+      // The track this person last opened, kept on this device.
+      function foldKey() { return "nabh.openTrack." + (Api.getName() || ""); }
 
       function renderGroups(items) {
         var wrap = $("groups");
@@ -245,30 +242,37 @@
           var done = list.filter(function (i) { return i.status === "completed"; }).length;
           return { key: key, info: (manifestRef.sections || {})[key] || { title: key }, items: list, done: done, complete: list.length > 0 && done === list.length };
         }).filter(function (g) { return g.items.length; });
-        var current = groups.findIndex(function (g) { return !g.complete; });
+        // Only one track is open at a time. On load that is the track the
+        // person last opened, if it is not finished yet; otherwise the first
+        // unfinished track that has something to do now.
+        groups.forEach(function (g) {
+          g.mode = g.complete ? "done" : (g.items.every(function (i) { return i.status === "locked" || i.status === "comingSoon"; }) ? "ahead" : "full");
+        });
+        var saved = localStorage.getItem(foldKey());
+        var savedGroup = groups.find(function (g) { return g.key === saved; });
+        var openKey = savedGroup && !savedGroup.complete ? saved
+          : ((groups.find(function (g) { return g.mode === "full"; }) || groups.find(function (g) { return !g.complete; }) || {}).key);
+        var sections = [];
 
         groups.forEach(function (g, gi) {
-          var allLocked = g.items.every(function (i) { return i.status === "locked" || i.status === "comingSoon"; });
-          var mode = g.complete ? "done" : (allLocked ? "ahead" : "full");
+          var mode = g.mode;
           var head = "<div><p class='label muted'>" + App.escapeHtml(g.info.kicker || "") + "</p><h2>" +
             App.escapeHtml(g.info.title) + "</h2>" + (g.info.blurb && mode !== "done" ? "<p class='small muted'>" + App.escapeHtml(g.info.blurb) + "</p>" : "") + "</div>";
           var count = mode === "done" ? "<span class='label track-done'>&#10003; All " + g.items.length + " completed</span>"
             : mode === "ahead" ? "<span class='label muted'>" + App.escapeHtml(aheadNote(g)) + "</span>"
             : "<span class='label'>" + g.done + " of " + g.items.length + " completed</span>";
 
-          // Every track folds. A finished track starts folded, the others
-          // open; a track the person folded or opened stays that way.
           var section = document.createElement("details");
           section.className = "track" + (mode === "done" ? " is-done" : mode === "ahead" ? " is-ahead" : "");
           section.innerHTML = "<summary class='track-head'>" + head + "<span class='track-right'>" + count + "<span class='chev' aria-hidden='true'></span></span></summary>";
-          var saved = foldState()[g.key];
-          section.open = saved === undefined ? mode !== "done" : saved;
-          // Save only what the person chose (a click or Enter/Space on the
-          // heading), not the open/closed state set while drawing the page.
+          section.open = g.key === openKey;
+          sections.push(section);
+          // Opening a track folds the others. Only a click or Enter/Space on
+          // the heading is saved, not the state set while drawing the page.
           section.querySelector("summary").addEventListener("click", function () {
-            var st = foldState();
-            st[g.key] = !section.open;   // the state it is about to switch to
-            localStorage.setItem(foldKey(), JSON.stringify(st));
+            var opening = !section.open;
+            sections.forEach(function (other) { if (other !== section) other.open = false; });
+            localStorage.setItem(foldKey(), opening ? g.key : "");
           });
 
           if (mode === "ahead") {
