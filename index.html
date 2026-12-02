@@ -37,7 +37,6 @@
     <!-- ===================== Dashboard ===================== -->
     <main id="dashboard" class="hidden">
       <section class="welcome">
-        <p class="label muted" id="programLabel" style="margin-bottom:10px">Program</p>
         <h1>Hi <em id="greetName">there.</em></h1>
         <p id="subheading"></p>
       </section>
@@ -136,7 +135,6 @@
         $("brandTitle").textContent = manifest.siteTitle || "Learning Desk";
         $("crumb").textContent = "Dashboard";
         $("greetName").textContent = name + ".";
-        $("programLabel").textContent = manifest.programTitle;
         $("subheading").textContent = "Read each module, pass its test, and the next one opens.";
         $("doneNum").textContent = done;
         $("totalNum").textContent = total;
