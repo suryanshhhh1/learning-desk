@@ -337,7 +337,7 @@ function sendResultEmail(settings, name, mod, correct, total, scorePct, passed, 
   var to = String(settings.adminEmail || '').trim();
   if (!to) return;
   var result = passed ? 'PASS' : 'FAIL';
-  var subject = 'NABH Onboarding: ' + name + ', Module ' + mod.id + ', ' + scorePct + '% ' + result;
+  var subject = 'Learning Desk: ' + name + ', ' + (mod.title || ('Module ' + mod.id)) + ', ' + scorePct + '% ' + result;
 
   var seconds = issuedAt instanceof Date ? Math.round((submittedAt - issuedAt) / 1000) : null;
   var timeTaken = seconds === null ? 'unknown' : Math.floor(seconds / 60) + ' min ' + (seconds % 60) + ' sec';
@@ -372,13 +372,26 @@ function sendResultEmail(settings, name, mod, correct, total, scorePct, passed, 
 // Rules
 // =============================================================
 
-// Module 1 is unlocked. Any other module is unlocked when the previous
-// module is passed. An unpublished module is always locked.
+// The first module of each track is unlocked. Any other module is unlocked
+// when the module before it in the same track is passed. An unpublished
+// module is always locked.
 function isUnlocked(name, mod) {
   if (!mod || !mod.published) return false;
-  if (Number(mod.id) === 1) return true;
-  var prev = findProgress(name, Number(mod.id) - 1);
+  var before = previousInTrack(mod);
+  if (!before) return true;
+  var prev = findProgress(name, Number(before.id));
   return !!(prev && isTrue(prev.passed));
+}
+
+// Modules unlock in order within their own track (modules.json "track",
+// default "nabh"). Returns the module before this one in its track, or null.
+function previousInTrack(mod) {
+  var track = mod.track || 'nabh';
+  var list = getModules().filter(function (m) { return (m.track || 'nabh') === track; });
+  for (var i = 0; i < list.length; i++) {
+    if (Number(list[i].id) === Number(mod.id)) return i > 0 ? list[i - 1] : null;
+  }
+  return null;
 }
 
 // Read content/modules.json from the website. Cached for 5 minutes.

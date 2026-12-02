@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Learning Desk</title>
-  <link rel="stylesheet" href="css/style.css?v=20261123c">
+  <link rel="stylesheet" href="css/style.css?v=20261202c">
 </head>
 <body>
   <header class="masthead">
@@ -69,10 +69,10 @@
     <p id="loading" class="loading">Loading...</p>
   </div>
 
-  <script src="js/config.js?v=20261123c"></script>
-  <script src="js/mock.js?v=20261123c"></script>
-  <script src="js/api.js?v=20261123c"></script>
-  <script src="js/app.js?v=20261123c"></script>
+  <script src="js/config.js?v=20261202c"></script>
+  <script src="js/mock.js?v=20261202c"></script>
+  <script src="js/api.js?v=20261202c"></script>
+  <script src="js/app.js?v=20261202c"></script>
   <script>
     (function () {
       var $ = function (id) { return document.getElementById(id); };
@@ -124,6 +124,7 @@
       function render(manifest, res) {
         if (!res.ok) { $("loading").textContent = res.error; return; }
 
+        manifestRef = manifest;
         var name = res.name || Api.getName();
         var items = App.moduleStatuses(manifest.modules, res.progress);
         var done = items.filter(function (i) { return i.status === "completed"; }).length;
@@ -154,7 +155,7 @@
         var next = items.find(function (i) { return i.status === "open" || i.status === "testReady"; });
         if (next) {
           var started = App.getReadState(next.module.id).maxSeen >= 0;
-          $("nextMeta").textContent = "Module " + pad(next.module.id);
+          $("nextMeta").textContent = App.modLabel(manifest, next.module);
           $("nextText").textContent = next.module.title;
           $("nextBtn").textContent = next.status === "testReady" ? "Take the test" : (started ? "Continue reading" : "Start reading");
           $("nextBtn").href = linkFor(next);
@@ -179,32 +180,57 @@
         return null;
       }
 
-      // Module cards, grouped by "part" from modules.json.
+      // Module cards: one section per track (NABH Work, TPA Work), and
+      // inside it one group per "part" from modules.json.
+      var manifestRef = null;
       function renderGroups(items) {
         var wrap = $("groups");
         wrap.innerHTML = "";
-        var parts = [];
+        var tracks = [];
         items.forEach(function (i) {
-          var p = i.module.part || "Modules";
-          if (parts.indexOf(p) === -1) parts.push(p);
+          var t = App.trackOf(i.module);
+          if (tracks.indexOf(t) === -1) tracks.push(t);
         });
 
-        parts.forEach(function (part, pi) {
-          var inPart = items.filter(function (i) { return (i.module.part || "Modules") === part; });
-          var head = document.createElement("div");
-          head.className = "group-head";
-          head.innerHTML = "<h2>" + App.escapeHtml(part) + "</h2><span class='label muted'>Part " + (pi + 1) + " / " +
-            pad(inPart[0].module.id) + "-" + pad(inPart[inPart.length - 1].module.id) + "</span>";
-          var grid = document.createElement("div");
-          grid.className = "grid";
-          inPart.forEach(function (item) { grid.appendChild(card(item)); });
-          wrap.appendChild(head);
-          wrap.appendChild(grid);
+        tracks.forEach(function (t) {
+          var inTrack = items.filter(function (i) { return App.trackOf(i.module) === t; });
+          var info = (manifestRef.tracks || {})[t] || {};
+          var done = inTrack.filter(function (i) { return i.status === "completed"; }).length;
+          var section = document.createElement("section");
+          section.className = "track";
+          section.innerHTML = "<header class='track-head'><div><p class='label muted'>" + App.escapeHtml(info.kicker || "") + "</p><h2>" +
+            App.escapeHtml(info.title || t) + "</h2>" + (info.blurb ? "<p class='small muted'>" + App.escapeHtml(info.blurb) + "</p>" : "") +
+            "</div><span class='label'>" + done + " of " + inTrack.length + " completed</span></header>";
+
+          var parts = [];
+          inTrack.forEach(function (i) {
+            var p = i.module.part || "Modules";
+            if (parts.indexOf(p) === -1) parts.push(p);
+          });
+          parts.forEach(function (part, pi) {
+            var inPart = inTrack.filter(function (i) { return (i.module.part || "Modules") === part; });
+            var head = document.createElement("div");
+            head.className = "group-head";
+            var first = App.numberInTrack(manifestRef.modules, inPart[0].module);
+            var last = App.numberInTrack(manifestRef.modules, inPart[inPart.length - 1].module);
+            head.innerHTML = "<h3>" + App.escapeHtml(part) + "</h3><span class='label muted'>" +
+              (parts.length > 1 ? "Part " + (pi + 1) + " / " : "") + pad(first) + (last !== first ? "-" + pad(last) : "") + "</span>";
+            var grid = document.createElement("div");
+            grid.className = "grid";
+            inPart.forEach(function (item) { grid.appendChild(card(item)); });
+            section.appendChild(head);
+            section.appendChild(grid);
+          });
+          wrap.appendChild(section);
         });
       }
 
       function card(item) {
         var mod = item.module;
+        var label = App.modLabel(manifestRef, mod);
+        var prevMod = App.previousInTrack(manifestRef.modules, mod);
+        var prevLabel = prevMod ? App.modLabel(manifestRef, prevMod) : "";
+        var num = App.numberInTrack(manifestRef.modules, mod);
         var badge, meta, reason = "";
         switch (item.status) {
           case "completed": badge = "Completed"; meta = "Best score " + App.escapeHtml(item.progress.bestScorePct) + "%"; break;
@@ -213,20 +239,20 @@
             var started = App.getReadState(mod.id).maxSeen >= 0;
             badge = started ? "Continue" : "Start"; meta = "Open now"; break;
           case "locked":
-            badge = "<span class='lock' aria-hidden='true'></span>Locked"; meta = "Pass Module " + (mod.id - 1) + " first";
-            reason = "Module " + mod.id + " is locked. Pass Module " + (mod.id - 1) + " to unlock it.";
+            badge = "<span class='lock' aria-hidden='true'></span>Locked"; meta = "Pass " + prevLabel + " first";
+            reason = label + " is locked. Pass " + prevLabel + " to unlock it.";
             break;
           default:
             badge = "Soon"; meta = "Coming soon";
-            reason = "Module " + mod.id + " has not been published yet.";
+            reason = label + " has not been published yet.";
         }
         var el = document.createElement("button");
         el.type = "button";
         el.className = "mod s-" + item.status;
         el.innerHTML =
-          "<span class='art' aria-hidden='true'><span class='num'>" + pad(mod.id) + "</span><span class='badge'>" + badge + "</span></span>" +
+          "<span class='art' aria-hidden='true'><span class='num'>" + pad(num) + "</span><span class='badge'>" + badge + "</span></span>" +
           "<span class='caption'><span class='name'>" + App.escapeHtml(mod.title) + "</span><span class='meta label'>" + meta + "</span></span>";
-        el.setAttribute("aria-label", "Module " + mod.id + ": " + mod.title + ". " + el.querySelector(".badge").textContent + ". " + meta + ".");
+        el.setAttribute("aria-label", label + ": " + mod.title + ". " + el.querySelector(".badge").textContent + ". " + meta + ".");
         el.addEventListener("click", function () {
           var href = linkFor(item);
           if (href) { window.location.href = href; return; }

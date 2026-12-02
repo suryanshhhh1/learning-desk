@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Test</title>
-  <link rel="stylesheet" href="css/style.css?v=20261123c">
+  <link rel="stylesheet" href="css/style.css?v=20261202c">
 </head>
 <body>
   <header class="masthead">
@@ -74,10 +74,10 @@
     </div>
   </div>
 
-  <script src="js/config.js?v=20261123c"></script>
-  <script src="js/mock.js?v=20261123c"></script>
-  <script src="js/api.js?v=20261123c"></script>
-  <script src="js/app.js?v=20261123c"></script>
+  <script src="js/config.js?v=20261202c"></script>
+  <script src="js/mock.js?v=20261202c"></script>
+  <script src="js/api.js?v=20261202c"></script>
+  <script src="js/app.js?v=20261202c"></script>
   <script>
     (async function () {
       if (!App.requireLogin()) return;
@@ -89,10 +89,11 @@
       var manifest = await App.loadManifest();
       $("brandTitle").textContent = manifest.siteTitle || "Learning Desk";
       var mod = manifest.modules.find(function (m) { return m.id === moduleId; });
+      var modName = mod ? App.modLabel(manifest, mod) : "Module " + moduleId;
       var modTitle = mod ? mod.title : "Module " + moduleId;
-      document.title = "Test: Module " + moduleId;
-      $("crumbModule").textContent = "Module " + pad(moduleId);
-      $("modLabel").textContent = "Module " + pad(moduleId) + " test";
+      document.title = "Test: " + modName;
+      $("crumbModule").textContent = modName;
+      $("modLabel").textContent = modName + " test";
 
       // Ask the server for a new set of questions. It checks the module is
       // unlocked and has been read. No answers are sent to the browser here.

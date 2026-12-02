@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Module</title>
-  <link rel="stylesheet" href="css/style.css?v=20261123c">
+  <link rel="stylesheet" href="css/style.css?v=20261202c">
 </head>
 <body>
   <header class="masthead">
@@ -43,11 +43,11 @@
     </main>
   </div>
 
-  <script src="js/config.js?v=20261123c"></script>
-  <script src="js/mock.js?v=20261123c"></script>
-  <script src="js/api.js?v=20261123c"></script>
-  <script src="js/app.js?v=20261123c"></script>
-  <script src="lib/marked.min.js?v=20261123c"></script>
+  <script src="js/config.js?v=20261202c"></script>
+  <script src="js/mock.js?v=20261202c"></script>
+  <script src="js/api.js?v=20261202c"></script>
+  <script src="js/app.js?v=20261202c"></script>
+  <script src="lib/marked.min.js?v=20261202c"></script>
   <script>
     (async function () {
       if (!App.requireLogin()) return;
@@ -84,6 +84,7 @@
 
       var item = App.moduleStatuses(manifest.modules, res.progress).find(function (i) { return i.module.id === moduleId; });
       if (!item) return fail("This module does not exist.");
+      var modName = App.modLabel(manifest, item.module);
       firstStatus = item.status;
       if (item.status === "comingSoon") return fail("This module has not been published yet.");
       if (item.status === "locked") return fail("This module is locked. Pass the previous module first.");
@@ -94,8 +95,8 @@
       var doc = App.splitSections(await mdRes.text());
       var sections = doc.sections;
       document.title = doc.title || item.module.title;
-      $("crumbModule").textContent = "Module " + pad(moduleId);
-      $("modLabel").textContent = "Module " + pad(moduleId) + (item.module.part ? " / " + item.module.part : "");
+      $("crumbModule").textContent = modName;
+      $("modLabel").textContent = modName + (item.module.part ? " / " + item.module.part : "");
       $("moduleTitle").textContent = item.module.title;
       // A passed module can show its test questions and answers.
       if (item.status === "completed") {
@@ -111,7 +112,10 @@
       // Wait for a screen: 1 second per WORDS_PER_SECOND words (tables included),
       // but never less than minSecondsPerSection from the Sheet.
       function waitFor(section) {
-        var text = (section.heading + " " + section.body).replace(/[#*|`>\-\[\]()_]/g, " ");
+        var text = (section.heading + " " + section.body)
+          .replace(/<[^>]+>/g, " ")            // HTML of diagrams: count only their words
+          .replace(/^[?+\-=!] /gm, " ")         // quick check markers
+          .replace(/[#*|`>\-\[\]()_]/g, " ");
         var words = text.split(/\s+/).filter(Boolean).length;
         return Math.max(minSeconds, Math.ceil(words / wordsPerSecond));
       }
@@ -121,6 +125,83 @@
 
       var timer = null;
       var hasRendered = false;
+
+      // ---------- Quick checks ----------
+      // A ```check block in a module file becomes a one-question check with
+      // instant feedback. Lines: "? question", "+ right answer", "- wrong
+      // answer", "= why it is right", "! hint shown after a wrong answer".
+      // On a section read for the first time, Next waits until it is answered.
+      var checks = [];
+      var streak = 0;   // first-try correct answers in a row
+      function takeChecks(body) {
+        return body.replace(/```check\n([\s\S]*?)```/g, function (_, block) {
+          var c = { question: "", options: [], why: "", hint: "" };
+          block.split("\n").forEach(function (line) {
+            var m = line.match(/^([?+\-=!]) (.*)$/);
+            if (!m) return;
+            if (m[1] === "?") c.question = m[2];
+            else if (m[1] === "+") c.options.push({ text: m[2], right: true });
+            else if (m[1] === "-") c.options.push({ text: m[2], right: false });
+            else if (m[1] === "=") c.why = m[2];
+            else if (m[1] === "!") c.hint = m[2];
+          });
+          checks.push(c);
+          return "\n\n<div class='qc' data-qc='" + (checks.length - 1) + "'></div>\n\n";
+        });
+      }
+
+      function drawCheck(el, c, onDone) {
+        var opts = c.options.map(function (o, i) {
+          return "<button type='button' class='qc-opt' data-i='" + i + "'>" + App.escapeHtml(o.text) + "</button>";
+        }).join("");
+        el.innerHTML = "<p class='label qc-tag'>Quick check</p><p class='qc-q'>" + App.escapeHtml(c.question) + "</p>" +
+          "<div class='qc-opts'>" + opts + "</div><p class='qc-fb' aria-live='polite'></p>";
+        var tries = 0;
+        el.querySelectorAll(".qc-opt").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var o = c.options[Number(b.dataset.i)];
+            var fb = el.querySelector(".qc-fb");
+            tries++;
+            if (o.right) {
+              streak = tries === 1 ? streak + 1 : 0;
+              b.classList.add("right");
+              el.querySelectorAll(".qc-opt").forEach(function (x) { x.disabled = true; });
+              el.classList.add("done");
+              fb.className = "qc-fb ok";
+              fb.innerHTML = "<strong>Correct.</strong> " + App.escapeHtml(c.why) +
+                (streak >= 3 && streak % 3 === 0 ? " <span class='qc-streak'>" + streak + " in a row</span>" : "");
+              onDone();
+            } else {
+              streak = 0;
+              b.classList.add("wrong");
+              b.disabled = true;
+              fb.className = "qc-fb no";
+              fb.innerHTML = "<strong>Not quite.</strong> " + App.escapeHtml(c.hint || "Even experienced desk staff mix this up. Look at the section again and try another option.");
+            }
+          });
+        });
+      }
+
+      // ---------- Callouts ----------
+      // A quote that starts with [!compare], [!myth], [!loss] or [!win]
+      // becomes a coloured box with a short label.
+      var CALLOUTS = {
+        compare: "Think of it like this",
+        myth: "That is not how it works here",
+        loss: "What a miss costs",
+        win: "You can now"
+      };
+      function styleCallouts(root) {
+        root.querySelectorAll("blockquote").forEach(function (q) {
+          var p = q.querySelector("p");
+          if (!p) return;
+          var m = p.innerHTML.match(/^\[!(\w+)\]\s*/);
+          if (!m || !CALLOUTS[m[1]]) return;
+          p.innerHTML = p.innerHTML.slice(m[0].length);
+          q.classList.add("callout", "c-" + m[1]);
+          q.insertAdjacentHTML("afterbegin", "<p class='label callout-tag'>" + CALLOUTS[m[1]] + "</p>");
+        });
+      }
 
       function lastLabel() {
         return item.status === "completed" ? "Review test questions" : "Take the test";
@@ -152,7 +233,9 @@
         }).join("");
 
         $("sectionHeading").textContent = s.heading;
-        $("sectionBody").innerHTML = marked.parse(s.body);
+        checks = [];
+        $("sectionBody").innerHTML = marked.parse(takeChecks(s.body));
+        styleCallouts($("sectionBody"));
 
         // Wrap every table so it can scroll sideways on a phone.
         $("sectionBody").querySelectorAll("table").forEach(function (t) {
@@ -167,28 +250,43 @@
         var label = isLast ? lastLabel() : "Next";
         var next = $("nextBtn");
 
-        var wait = waitFor(s);
-        if (useTimer && state.current > state.maxSeen && wait > 0) {
-          var left = wait;
-          next.disabled = true;
-          next.textContent = label + " (" + left + ")";
-          timer = setInterval(function () {
-            left--;
-            if (left <= 0) {
-              clearInterval(timer);
+        // Next waits for the reading time and, on a new section, for every
+        // quick check on it to be answered correctly.
+        var firstVisit = useTimer && state.current > state.maxSeen;
+        var left = firstVisit ? waitFor(s) : 0;
+        var openChecks = firstVisit ? checks.length : 0;
+        function refreshNext() {
+          if (left > 0) {
+            next.disabled = true;
+            next.textContent = label + " (" + left + ")";
+          } else if (openChecks > 0) {
+            next.disabled = true;
+            next.textContent = "Answer the quick check";
+          } else {
+            next.disabled = false;
+            next.textContent = label;
+            if (firstVisit) {
               state.maxSeen = Math.max(state.maxSeen, state.current);
               App.setReadState(moduleId, state);
-              next.disabled = false;
-              next.textContent = label;
               renderToc();
-            } else {
-              next.textContent = label + " (" + left + ")";
+              firstVisit = false;
             }
-          }, 1000);
-        } else {
-          next.disabled = false;
-          next.textContent = label;
+          }
         }
+        $("sectionBody").querySelectorAll(".qc").forEach(function (el) {
+          drawCheck(el, checks[Number(el.dataset.qc)], function () {
+            openChecks = Math.max(0, openChecks - 1);
+            refreshNext();
+          });
+        });
+        if (left > 0) {
+          timer = setInterval(function () {
+            left--;
+            if (left <= 0) clearInterval(timer);
+            refreshNext();
+          }, 1000);
+        }
+        refreshNext();
 
         renderToc();
         App.setReadState(moduleId, state);

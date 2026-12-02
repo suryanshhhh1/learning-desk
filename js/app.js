@@ -55,15 +55,43 @@ window.App = (function () {
 
     return modules.map(function (mod) {
       var p = byId[mod.id] || {};
-      var prev = byId[mod.id - 1] || {};
+      var before = previousInTrack(modules, mod);
+      var prev = before ? byId[before.id] || {} : null;
       var status;
       if (!mod.published) status = "comingSoon";
       else if (isTrue(p.passed)) status = "completed";
-      else if (mod.id !== 1 && !isTrue(prev.passed)) status = "locked";
+      else if (prev && !isTrue(prev.passed)) status = "locked";
       else if (isTrue(p.readComplete)) status = "testReady";
       else status = "open";
       return { module: mod, progress: p, status: status };
     });
+  }
+
+  // ----- Tracks -----
+  // Each module belongs to a track (modules.json "track", default "nabh").
+  // Modules unlock one after another within their own track only.
+  function trackOf(mod) { return (mod && mod.track) || "nabh"; }
+
+  function trackModules(modules, mod) {
+    return modules.filter(function (m) { return trackOf(m) === trackOf(mod); });
+  }
+
+  function previousInTrack(modules, mod) {
+    var list = trackModules(modules, mod);
+    var i = list.findIndex(function (m) { return m.id === mod.id; });
+    return i > 0 ? list[i - 1] : null;
+  }
+
+  // Number of a module within its track, from 1.
+  function numberInTrack(modules, mod) {
+    return trackModules(modules, mod).findIndex(function (m) { return m.id === mod.id; }) + 1;
+  }
+
+  // Display label such as "Module 03" or "TPA 02".
+  function modLabel(manifest, mod) {
+    var t = (manifest.tracks || {})[trackOf(mod)] || {};
+    var n = numberInTrack(manifest.modules, mod);
+    return (t.short || "Module") + " " + (n < 10 ? "0" : "") + n;
   }
 
   // ----- Reading position, kept in localStorage per user and module -----
@@ -130,6 +158,10 @@ window.App = (function () {
     loadManifest: loadManifest,
     isTrue: isTrue,
     moduleStatuses: moduleStatuses,
+    trackOf: trackOf,
+    previousInTrack: previousInTrack,
+    numberInTrack: numberInTrack,
+    modLabel: modLabel,
     getReadState: getReadState,
     setReadState: setReadState,
     resetReadState: resetReadState,

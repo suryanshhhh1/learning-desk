@@ -51,6 +51,8 @@ Everything is in the Google Sheet, so no code changes are needed.
 - **Test timer:** each test allows `secondsPerQuestion` (Settings tab, default 60) for every question, so 10 questions get 10 minutes. When time runs out the answers are submitted as they are. Reloading the page keeps the same questions and clock. Answers that arrive more than 30 seconds late are marked `FAIL (late)`.
 - **Retakes get new questions:** each module has 30 questions in the Questions tab. Each test draws 10, choosing questions the person has not seen yet first, so the first three attempts never repeat a question.
 - **Reviewing questions after passing:** the Test questions page shows only the questions that person was asked across their attempts. Usernames listed in `seeAllQuestions` (Settings tab, comma separated) see all 30, which is meant for the Tester account.
+- **Tracks:** modules belong to a track (`"track"` in `content/modules.json`: `nabh` or `tpa`, with titles under `"tracks"`). The dashboard shows each track separately, and modules unlock one after another within their own track, so TPA Work does not wait for NABH Work.
+- **Quick checks and callouts in module text:** a fenced block starting with `` ```check `` becomes a one-question check with instant feedback (`? question`, `+ right answer`, `- wrong answer`, `= why`, `! hint after a wrong answer`). On a first read, Next waits until it is answered. A quote starting `[!compare]`, `[!myth]`, `[!loss]` or `[!win]` becomes a coloured box. The TPA modules use these, following the learning approach in the training strategy document.
 - **Turn off a user:** set `active` to `FALSE` in the **Users** tab.
 
 Leave `siteUrl` in Settings as it is. The backend uses it to read `content/modules.json`.

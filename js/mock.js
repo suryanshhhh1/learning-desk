@@ -32,7 +32,16 @@ window.MockBackend = (function () {
     [4, "M4-Q03", "Why are LASA medicines stored apart from each other?", "They must be kept in a fridge", "They are narcotic drugs", "Their names or packs look or sound alike and can be confused", "They expire quickly", "C", "LASA means Look Alike Sound Alike. Storing them apart and labelling them prevents mix-ups."],
     [5, "M5-Q01", "When is the 'time out' of the surgical safety checklist done?", "Before anaesthesia", "Before the first cut", "Before the patient leaves the OT", "At discharge", "B", "Sign in is before anaesthesia, time out is before the first cut, and sign out is before the patient leaves the OT."],
     [5, "M5-Q02", "A patient is awake during a caesarean section. Which anaesthesia was most likely used?", "General anaesthesia", "Local anaesthesia", "Spinal anaesthesia", "Sedation", "C", "Spinal anaesthesia numbs the body below the waist while the patient stays awake."],
-    [5, "M5-Q03", "What is the difference between disinfection and sterilisation?", "They are the same", "Sterilisation kills all germs including spores, disinfection kills most germs", "Disinfection kills all germs, sterilisation kills most", "Sterilisation only removes visible dirt", "B", "Disinfection kills most germs. Sterilisation, for example by autoclave, kills all germs including spores."]
+    [5, "M5-Q03", "What is the difference between disinfection and sterilisation?", "They are the same", "Sterilisation kills all germs including spores, disinfection kills most germs", "Disinfection kills all germs, sterilisation kills most", "Sterilisation only removes visible dirt", "B", "Disinfection kills most germs. Sterilisation, for example by autoclave, kills all germs including spores."],
+    // TPA track (test data for local previews only)
+    [15, "T1-Q01", "Which approval comes at discharge or referral?", "Initial Approval", "Final Approval", "Enhancement", "Preauth", "B", "The Final Approval comes at discharge or referral."],
+    [15, "T1-Q02", "In LAMA, the patient:", "Leaves against medical advice", "Is discharged normally", "Is referred", "Asks to stay longer", "A", "LAMA is Leave Against Medical Advice."],
+    [16, "T2-Q01", "Which LSCS paper is mandatory?", "Policy copy", "USG report", "PAN card of the doctor", "Referral letter", "B", "The USG report is mandatory for LSCS."],
+    [16, "T2-Q02", "Is the policy copy compulsory for the Preauth?", "Yes", "No", "Only for accidents", "Only for LSCS", "B", "The policy copy is sent if available, but is not compulsory."],
+    [17, "T3-Q01", "Enhancement is needed when expenses rise how far above the last approval?", "5%", "10%", "25% or more", "100%", "C", "Every time expense rises 25% or more above the last approved amount."],
+    [17, "T3-Q02", "Which document does a referral add?", "Referral letter", "Discharge summary", "Case summary", "Policy copy", "A", "The referral letter."],
+    [18, "T4-Q01", "How are hospital refunds given?", "Cash", "By cheque to the patient or a blood relation", "Bank transfer to anyone", "Not at all", "B", "Only by cheque, in the name of the patient or a blood relation."],
+    [18, "T4-Q02", "Can the patient get a copy of the final bill?", "Yes, original", "Yes, photocopy", "Never", "Only if they ask", "C", "The final bill is never given, original or photocopy."],
   ];
 
   function load() {
@@ -50,6 +59,7 @@ window.MockBackend = (function () {
   }
 
   var manifestPromise = null;
+  var manifestCache = { modules: [] };
   function manifest() {
     if (!manifestPromise) {
       manifestPromise = fetch("content/modules.json", { cache: "no-cache" }).then(function (r) { return r.json(); });
@@ -77,8 +87,9 @@ window.MockBackend = (function () {
   // Same rule as Code.gs: module 1, or the previous module passed. Unpublished is always locked.
   function isUnlocked(db, name, mod) {
     if (!mod || !mod.published) return false;
-    if (mod.id === 1) return true;
-    var prev = db.progress.find(function (p) { return p.name === name && p.moduleId === mod.id - 1; });
+    var before = App.previousInTrack(manifestCache.modules, mod);
+    if (!before) return true;
+    var prev = db.progress.find(function (p) { return p.name === name && p.moduleId === before.id; });
     return !!(prev && prev.passed);
   }
 
@@ -88,6 +99,7 @@ window.MockBackend = (function () {
 
     var db = load();
     var m = await manifest();
+    manifestCache = m;
     var findModule = function (id) { return m.modules.find(function (x) { return x.id === Number(id); }); };
 
     if (req.action === "login") {

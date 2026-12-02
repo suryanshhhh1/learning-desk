@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Test questions</title>
-  <link rel="stylesheet" href="css/style.css?v=20261123c">
+  <link rel="stylesheet" href="css/style.css?v=20261202c">
 </head>
 <body>
   <header class="masthead">
@@ -36,10 +36,10 @@
     </div>
   </div>
 
-  <script src="js/config.js?v=20261123c"></script>
-  <script src="js/mock.js?v=20261123c"></script>
-  <script src="js/api.js?v=20261123c"></script>
-  <script src="js/app.js?v=20261123c"></script>
+  <script src="js/config.js?v=20261202c"></script>
+  <script src="js/mock.js?v=20261202c"></script>
+  <script src="js/api.js?v=20261202c"></script>
+  <script src="js/app.js?v=20261202c"></script>
   <script>
     (async function () {
       if (!App.requireLogin()) return;
@@ -50,8 +50,9 @@
       var manifest = await App.loadManifest();
       $("brandTitle").textContent = manifest.siteTitle || "Learning Desk";
       var mod = manifest.modules.find(function (m) { return m.id === moduleId; });
-      document.title = "Questions: Module " + moduleId;
-      $("crumbModule").textContent = "Module " + pad(moduleId);
+      var modName = mod ? App.modLabel(manifest, mod) : "Module " + moduleId;
+      document.title = "Questions: " + modName;
+      $("crumbModule").textContent = modName;
       $("readLink").href = $("readBtn").href = "module.html?id=" + moduleId;
 
       // The server only answers for a module this user has passed.
@@ -59,7 +60,7 @@
       $("loading").classList.add("hidden");
       if (!res.ok) { App.showMessage(res.error, true); return; }
 
-      $("modLabel").textContent = "Module " + pad(moduleId) + " test";
+      $("modLabel").textContent = modName + " test";
       $("countLabel").textContent = res.questions.length + " questions";
       if (!res.questions.length) App.showMessage("There is no record of the questions you were asked in this module's test.");
       $("title").textContent = mod ? mod.title : "Module " + moduleId;
