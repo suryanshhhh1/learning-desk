@@ -56,9 +56,9 @@ A cashless admission can collect several approvals.
 Every cashless case takes one of three paths once the Initial Approval has come.
 
 <div class="cards3">
-<div><span class="tag">13.1</span><b>Enhancement</b><span>The bill is going to cross the approved amount, so more approval is needed.</span></div>
-<div><span class="tag">13.2</span><b>Direct Discharge</b><span>The bill stays within the approval. No enhancement is needed.</span></div>
-<div><span class="tag">13.3</span><b>Referral</b><span>The patient is referred to another hospital, for any reason.</span></div>
+<div><span class="tag">Path 1</span><b>Enhancement</b><span>The bill is going to cross the approved amount, so more approval is needed.</span></div>
+<div><span class="tag">Path 2</span><b>Direct Discharge</b><span>The bill stays within the approval. No enhancement is needed.</span></div>
+<div><span class="tag">Path 3</span><b>Referral</b><span>The patient is referred to another hospital, for any reason.</span></div>
 </div>
 
 Each path needs its own set of documents. Module TPA 3 covers them.
