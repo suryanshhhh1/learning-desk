@@ -61,19 +61,21 @@ If something is wrong, send it back to the hospital with a clear note of what to
 
 Some chapters have far more questions than others. Start with the big ones.
 
-| Chapter | Questions |
-| --- | --- |
-| COP | 18 |
-| AAC | 16 |
-| MOM | 13 |
-| FMS | 10 |
-| IPC | 7 |
-| HRM | 7 |
-| ROM | 5 |
-| PRE | 4 |
-| IMS | 4 |
-| PSQ | 3 |
-| **Total** | **87** |
+| Chapter | What it covers | Questions |
+| --- | --- | --- |
+| COP: Care of Patients | Emergency, ICU, blood transfusion, obstetrics, children, anaesthesia and surgery | 18 |
+| AAC: Access, Assessment and Continuity of Care | Registration, assessment forms, lab and imaging, discharge | 16 |
+| MOM: Management of Medication | Medicine lists, storage, orders and narcotics | 13 |
+| FMS: Facility Management and Safety | Safety rounds, hazardous material, equipment, water, fire | 10 |
+| IPC: Infection Prevention and Control | Infection control manual, biomedical waste, OT air, sterilisation | 7 |
+| HRM: Human Resource Management | Code of conduct, training, grievances, staff health, personal files | 7 |
+| ROM: Responsibilities of Management | Organogram, legal and MOU trackers, ethics, safety committee | 5 |
+| PRE: Patient Rights and Education | Patient rights display, communication, feedback and complaints | 4 |
+| IMS: Information Management System | Software used, medical record checklist and record policies | 4 |
+| PSQ: Patient Safety and Quality Improvement | Quality manual, quality committee minutes, quality indicators | 3 |
+| **Total** | | **87** |
+
+You don't need to remember these numbers. They are here only to help you plan.
 
 COP and AAC together are more than a third of the work. Ask the hospital for those papers in your first visit.
 
@@ -83,9 +85,9 @@ Every chapter question has a response box. Your answer decides what else is need
 
 | Answer | The portal asks for | Use it when |
 | --- | --- | --- |
-| Yes | An upload (compulsory, up to 5 MB) and the response box | The hospital has the document |
-| No | The response box only | The hospital should have it but does not yet |
-| NA | The response box only | The hospital does not offer that service, for example no obstetrics or no ICU. Only some questions offer NA |
+| Yes | The response box and an upload. The upload is compulsory (up to 5 MB) | The hospital has the document |
+| No | The response box and an upload box, but the upload is optional | The hospital should have it but does not yet. Use the response box to explain, and upload anything that supports it |
+| NA | The response box and an upload box, but the upload is optional | The hospital does not offer that service, for example no obstetrics or no ICU. Only some questions offer NA. Upload proof if you have it, such as the scope of services showing the service is not offered |
 
 > [!myth] "Answer No and explain, and the assessor will understand." A No is a gap against the standard. Get the document made first, so the answer can be Yes.
 
