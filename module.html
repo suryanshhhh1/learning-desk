@@ -250,11 +250,11 @@
         var label = isLast ? lastLabel() : "Next";
         var next = $("nextBtn");
 
-        // Next waits for the reading time and, on a new section, for every
-        // quick check on it to be answered correctly.
+        // Next waits for the reading time on a new section, and on every visit
+        // for each quick check on the screen to be answered correctly.
         var firstVisit = useTimer && state.current > state.maxSeen;
         var left = firstVisit ? waitFor(s) : 0;
-        var openChecks = firstVisit ? checks.length : 0;
+        var openChecks = checks.length;
         function refreshNext() {
           if (left > 0) {
             next.disabled = true;
