@@ -35,29 +35,29 @@ When you send an empanelment application, attach the NABH certificate if the hos
 
 | Document | What the insurer checks | NABH chapter |
 | --- | --- | --- |
-| Admission notes and initial assessment | Was admission needed? Do the complaints match the diagnosis? | AAC.3 |
-| Doctor's progress notes | Was each day of stay justified? | AAC.4 |
-| Investigation reports | Do the reports support the diagnosis? | AAC.5, AAC.6 |
-| Medication chart | Were the billed medicines ordered and given? | MOM.5 |
-| Operation and anaesthesia notes | What was done, by whom and when? | COP.7, COP.8 |
-| Implant sticker and invoice | Was the billed implant actually used? | MOM.7 |
-| Consent forms | Was the patient informed? | PRE.2 |
-| Discharge summary | Final diagnosis, dates, procedure and condition at discharge | AAC.7 |
-| Final bill with breakup | Are charges as per the agreed tariff and room category? | ROM.2 |
-| MLC papers, where applicable | Is there a police intimation for an accident case? | COP.2 |
+| Admission notes and initial assessment | Was admission needed? Do the complaints match the diagnosis? | AAC.3 (Access, Assessment and Continuity of Care) |
+| Doctor's progress notes | Was each day of stay justified? | AAC.4 (Access, Assessment and Continuity of Care) |
+| Investigation reports | Do the reports support the diagnosis? | AAC.5, AAC.6 (Access, Assessment and Continuity of Care) |
+| Medication chart | Were the billed medicines ordered and given? | MOM.5 (Management of Medication) |
+| Operation and anaesthesia notes | What was done, by whom and when? | COP.7, COP.8 (Care of Patients) |
+| Implant sticker and invoice | Was the billed implant actually used? | MOM.7 (Management of Medication) |
+| Consent forms | Was the patient informed? | PRE.2 (Patient Rights and Education) |
+| Discharge summary | Final diagnosis, dates, procedure and condition at discharge | AAC.7 (Access, Assessment and Continuity of Care) |
+| Final bill with breakup | Are charges as per the agreed tariff and room category? | ROM.2 (Responsibilities of Management) |
+| MLC papers, where applicable | Is there a police intimation for an accident case? | COP.2 (Care of Patients) |
 
 ### Common query reasons, and the NABH fix
 
 | Query from TPA | Usual cause | NABH area that prevents it |
 | --- | --- | --- |
-| Diagnosis in the discharge summary does not match the case sheet | Discharge summary written in a hurry | IMS.2 record audits |
-| Dates of admission or surgery differ between documents | Manual entries not checked | IMS.2 record audits |
-| Medicine billed but not on the medication chart | Charting gaps | MOM.5 |
-| Need for admission not justified | Thin initial assessment | AAC.3 |
-| Implant sticker missing | Sticker not pasted in the file | MOM.7 |
-| Missing signatures or unsigned consent | No signature check before discharge | PRE.2, IMS.2 |
-| Illegible notes | Handwriting, no format | IMS.2 |
-| Room rent above the policy limit | Room category not checked at admission | AAC.2 |
+| Diagnosis in the discharge summary does not match the case sheet | Discharge summary written in a hurry | IMS.2 (Information Management System) record audits |
+| Dates of admission or surgery differ between documents | Manual entries not checked | IMS.2 (Information Management System) record audits |
+| Medicine billed but not on the medication chart | Charting gaps | MOM.5 (Management of Medication) |
+| Need for admission not justified | Thin initial assessment | AAC.3 (Access, Assessment and Continuity of Care) |
+| Implant sticker missing | Sticker not pasted in the file | MOM.7 (Management of Medication) |
+| Missing signatures or unsigned consent | No signature check before discharge | PRE.2 (Patient Rights and Education), IMS.2 (Information Management System) |
+| Illegible notes | Handwriting, no format | IMS.2 (Information Management System) |
+| Room rent above the policy limit | Room category not checked at admission | AAC.2 (Access, Assessment and Continuity of Care) |
 
 A hospital with a working NABH system has fewer of these queries, because the records are complete before the file reaches the desk.
 

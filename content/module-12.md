@@ -4,39 +4,39 @@ A hospital needs many government licences, and NABH checks that each one is vali
 
 ### Why NABH cares about licences
 
-ROM.2 asks the hospital to run within the law, and other chapters check the licences for specific services. An expired licence is a non-conformity, and a missing licence for a service the hospital provides can stop certification. NABH recommends a licence tracker so that no renewal is missed.
+ROM.2 (Responsibilities of Management) asks the hospital to run within the law, and other chapters check the licences for specific services. An expired licence is a non-conformity, and a missing licence for a service the hospital provides can stop certification. NABH recommends a licence tracker so that no renewal is missed.
 
 ### Licences needed by every hospital
 
 | Licence | Issued by | NABH chapter |
 | --- | --- | --- |
-| Clinical establishment registration | State health department, usually through the CMO office | ROM |
-| Fire NOC | State fire service | FMS |
-| Biomedical waste authorisation | State Pollution Control Board | IPC |
-| Consent to Establish and Consent to Operate (Water and Air Acts) | State Pollution Control Board | FMS |
-| Agreement with a CBWTF (waste vendor) | Contract with an authorised facility | IPC |
-| Building completion or occupancy certificate | Local development authority or municipal body | FMS |
-| Electrical safety inspection and lift licence | State electrical inspector and lift inspector | FMS |
-| Trade licence | Municipal corporation (Nagar Nigam) | ROM |
-| Food licence (FSSAI) for the hospital kitchen | Food safety department | IPC |
-| Labour registrations: Shops and Establishments, ESI, PF | Labour department, ESIC, EPFO | HRM |
-| Registration of every doctor and nurse | Medical council and nursing council | HRM |
+| Clinical establishment registration | State health department, usually through the CMO office | ROM (Responsibilities of Management) |
+| Fire NOC | State fire service | FMS (Facility Management and Safety) |
+| Biomedical waste authorisation | State Pollution Control Board | IPC (Infection Prevention and Control) |
+| Consent to Establish and Consent to Operate (Water and Air Acts) | State Pollution Control Board | FMS (Facility Management and Safety) |
+| Agreement with a CBWTF (waste vendor) | Contract with an authorised facility | IPC (Infection Prevention and Control) |
+| Building completion or occupancy certificate | Local development authority or municipal body | FMS (Facility Management and Safety) |
+| Electrical safety inspection and lift licence | State electrical inspector and lift inspector | FMS (Facility Management and Safety) |
+| Trade licence | Municipal corporation (Nagar Nigam) | ROM (Responsibilities of Management) |
+| Food licence (FSSAI) for the hospital kitchen | Food safety department | IPC (Infection Prevention and Control) |
+| Labour registrations: Shops and Establishments, ESI, PF | Labour department, ESIC, EPFO | HRM (Human Resource Management) |
+| Registration of every doctor and nurse | Medical council and nursing council | HRM (Human Resource Management) |
 
 ### Licences needed only for certain services
 
 | Service | Licence | Issued by | NABH chapter |
 | --- | --- | --- | --- |
-| Pharmacy | Retail drug licence | State drug controller | MOM |
-| Narcotic medicines such as morphine | NDPS licence for possession and use | State excise or drug department | MOM |
-| X-ray, CT, cath lab | AERB registration or licence | Atomic Energy Regulatory Board | AAC |
-| Ultrasound | PCPNDT registration | District appropriate authority, usually the CMO | AAC |
-| Abortion services | MTP approval | District level committee | COP |
-| Blood bank or blood storage centre | Blood bank licence | State drug controller and CDSCO | COP |
-| Laboratory | Registration under the clinical establishment rules | State health department | AAC |
-| Ambulance | Vehicle registration and permit | RTO | COP |
-| Organ transplant | Registration under the Transplantation of Human Organs Act | State appropriate authority | COP |
-| Use of rectified spirit | Spirit licence | State excise department | MOM |
-| Generator set | Pollution clearance for the DG set | State Pollution Control Board | FMS |
+| Pharmacy | Retail drug licence | State drug controller | MOM (Management of Medication) |
+| Narcotic medicines such as morphine | NDPS licence for possession and use | State excise or drug department | MOM (Management of Medication) |
+| X-ray, CT, cath lab | AERB registration or licence | Atomic Energy Regulatory Board | AAC (Access, Assessment and Continuity of Care) |
+| Ultrasound | PCPNDT registration | District appropriate authority, usually the CMO | AAC (Access, Assessment and Continuity of Care) |
+| Abortion services | MTP approval | District level committee | COP (Care of Patients) |
+| Blood bank or blood storage centre | Blood bank licence | State drug controller and CDSCO | COP (Care of Patients) |
+| Laboratory | Registration under the clinical establishment rules | State health department | AAC (Access, Assessment and Continuity of Care) |
+| Ambulance | Vehicle registration and permit | RTO | COP (Care of Patients) |
+| Organ transplant | Registration under the Transplantation of Human Organs Act | State appropriate authority | COP (Care of Patients) |
+| Use of rectified spirit | Spirit licence | State excise department | MOM (Management of Medication) |
+| Generator set | Pollution clearance for the DG set | State Pollution Control Board | FMS (Facility Management and Safety) |
 
 The exact name and issuing office of each licence differs from state to state. Always check the state's current rules before advising a client.
 

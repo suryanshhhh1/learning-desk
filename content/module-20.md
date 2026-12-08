@@ -18,7 +18,7 @@ The five form tabs are, in order: Declaration, Application Form, Statutory Compl
 ```check
 ? The hospital gives you its fire NOC. Which half of the application does it go in?
 + The form sections, under Statutory Compliances
-- The chapter questions, under ROM
+- The chapter questions, under ROM (Responsibilities of Management)
 - Neither, licences are shown only at the visit
 - The Declaration
 = Licences are uploaded in the Statutory Compliances tab, one of the five form sections.
@@ -45,26 +45,26 @@ Make one folder per hospital in Drive, with this layout:
 | Folder | What goes in it |
 | --- | --- |
 | FORM SECTIONS | Five sub-folders: `01 Declaration`, `02 Application Form`, `03 Statutory Compliances`, `04 Scope of Services`, `05 ABDM` |
-| CHAPTER SECTIONS | Ten sub-folders: `01 AAC`, `02 COP`, `03 MOM`, `04 PRE`, `05 IPC`, `06 PSQ`, `07 ROM`, `08 FMS`, `09 HRM`, `10 IMS` |
+| CHAPTER SECTIONS | Ten sub-folders: `01 AAC` (Access, Assessment and Continuity of Care), `02 COP` (Care of Patients), `03 MOM` (Management of Medication), `04 PRE` (Patient Rights and Education), `05 IPC` (Infection Prevention and Control), `06 PSQ` (Patient Safety and Quality Improvement), `07 ROM` (Responsibilities of Management), `08 FMS` (Facility Management and Safety), `09 HRM` (Human Resource Management), `10 IMS` (Information Management System) |
 | archive | Old versions. Never upload from here |
 
 **How to name chapter files:** start the file name with the question number from the portal, then a short name.
 
 | File | It answers |
 | --- | --- |
-| `01 AAC / 06 Emergency Assessment Form Filled.pdf` | AAC question 6: filled in emergency assessment form |
-| `03 MOM / 04 LASA Medicines List.pdf` | MOM question 4: list of LASA medicines |
-| `07 ROM / 05 MoU Tracker.pdf` | ROM question 5: MOU tracker |
+| `01 AAC / 06 Emergency Assessment Form Filled.pdf` | AAC (Access, Assessment and Continuity of Care) question 6: filled in emergency assessment form |
+| `03 MOM / 04 LASA Medicines List.pdf` | MOM (Management of Medication) question 4: list of LASA medicines |
+| `07 ROM / 05 MoU Tracker.pdf` | ROM (Responsibilities of Management) question 5: MOU tracker |
 
 When the hospital sends a newer version, move the old one to `archive`. The main folders should only ever hold what you will upload.
 
 ```check
 ? You find a file named "08 FMS / 09 Non Fire Emergencies SOP.pdf". Which portal question does it answer?
-- AAC question 8
-+ FMS question 9
-- FMS question 8
+- AAC (Access, Assessment and Continuity of Care) question 8
++ FMS (Facility Management and Safety) question 9
+- FMS (Facility Management and Safety) question 8
 - Question 89
-= The folder gives the chapter (FMS) and the number at the start of the file name gives the question (9).
+= The folder gives the chapter (FMS, Facility Management and Safety) and the number at the start of the file name gives the question (9).
 ! The folder number is the chapter's place in the list. The file number is the question.
 ```
 
@@ -202,7 +202,7 @@ There is usually nothing to upload, so this folder often stays empty.
 ### Check yourself
 
 1. Name the five form tabs in order.
-2. How do you name a file that answers COP question 3?
+2. How do you name a file that answers COP (Care of Patients) question 3?
 3. Which office issues the trade licence?
 4. Which five details do you fill for each licence?
 5. What do you collect for each consultant before filling Scope of Services?

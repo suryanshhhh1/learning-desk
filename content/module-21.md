@@ -1,6 +1,6 @@
 # NABH 11: Filing the Application, Part 2: The Chapter Proof
 
-The second half of the application is 87 chapter questions, covering every NABH chapter from AAC to IMS. Each question asks the hospital to prove one thing, and you answer most of them with one upload. This module shows you how to read a question, what to collect, what to check before uploading, and how to run a new hospital from start to finish.
+The second half of the application is 87 chapter questions, covering every NABH chapter from AAC (Access, Assessment and Continuity of Care) to IMS (Information Management System). Each question asks the hospital to prove one thing, and you answer most of them with one upload. This module shows you how to read a question, what to collect, what to check before uploading, and how to run a new hospital from start to finish.
 
 **By the end of this module** you will be able to look at any chapter question and know what to ask the hospital for, how to check it and where to file it.
 
@@ -21,7 +21,7 @@ Chapter files go in CHAPTER SECTIONS, one sub-folder per chapter:
 | `09 HRM` | Human Resource Management |
 | `10 IMS` | Information Management System |
 
-Start each file name with the question number. `03 MOM / 04 LASA Medicines List.pdf` answers MOM question 4.
+Start each file name with the question number. `03 MOM / 04 LASA Medicines List.pdf` answers MOM (Management of Medication) question 4.
 
 ### Read the question, then ask for the right thing
 
@@ -77,7 +77,7 @@ Some chapters have far more questions than others. Start with the big ones.
 
 You don't need to remember these numbers. They are here only to help you plan.
 
-COP and AAC together are more than a third of the work. Ask the hospital for those papers in your first visit.
+COP (Care of Patients) and AAC (Access, Assessment and Continuity of Care) together are more than a third of the work. Ask the hospital for those papers in your first visit.
 
 ### Answering Yes, No or NA
 
@@ -118,7 +118,7 @@ Every chapter question has a response box. Your answer decides what else is need
 3. Sit with the hospital and settle the Scope of Services first. It decides which licences and chapter questions apply, and which are NA.
 4. Collect the licences and note the five details for each.
 5. Fill the staff Excel sheets: consultants, medical officers, nurses, paramedical staff.
-6. Go chapter by chapter, starting with COP and AAC. For each question, decide the kind of proof, ask for it, check it, name it and file it.
+6. Go chapter by chapter, starting with COP (Care of Patients) and AAC (Access, Assessment and Continuity of Care). For each question, decide the kind of proof, ask for it, check it, name it and file it.
 7. Mark in the map what is still missing and follow up with the hospital.
 8. When the folder is complete, enter everything on the portal.
 

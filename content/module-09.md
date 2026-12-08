@@ -1,6 +1,6 @@
 # NABH 4: NABH Chapters in Plain Language, Part 2
 
-This module covers the six chapters about running the hospital: IPC, PSQ, ROM, FMS, HRM and IMS. They hold 71 objective elements. Most of the documents, registers and trackers we prepare for clients come from these chapters.
+This module covers the six chapters about running the hospital: IPC (Infection Prevention and Control), PSQ (Patient Safety and Quality Improvement), ROM (Responsibilities of Management), FMS (Facility Management and Safety), HRM (Human Resource Management) and IMS (Information Management System). They hold 71 objective elements. Most of the documents, registers and trackers we prepare for clients come from these chapters.
 
 ### Chapter 5: Infection Prevention and Control (IPC)
 
@@ -20,7 +20,7 @@ NABH 6 explains infection control and waste in more detail.
 
 NABH 5 explains these tools.
 
-### Chapter 7: Responsibility of Management (ROM)
+### Chapter 7: Responsibilities of Management (ROM)
 
 | Standard | In simple words | What you will see |
 | --- | --- | --- |
@@ -79,8 +79,8 @@ The hospital decides how long to keep OPD, IPD and MLC records, following Nation
 
 1. How often must hand hygiene compliance be checked?
 2. Which chapter asks for a licence tracker?
-3. How many mock drills a year does FMS.4 ask for?
+3. How many mock drills a year does FMS.4 (Facility Management and Safety) ask for?
 4. Name four documents that go in a staff member's personal file.
-5. On what three points are medical records reviewed under IMS.2?
+5. On what three points are medical records reviewed under IMS.2 (Information Management System)?
 
 Source: [Guidebook to NABH Certification Standards for Entry Level Hospital, 2nd Edition](https://nabh-portal-live.s3.ap-south-1.amazonaws.com/wp-content/uploads/2025/11/18095913/Guidebook-to-NABH-Certification-Standards-for-Entry-Level-Hospital-2nd-Edition-1.pdf)

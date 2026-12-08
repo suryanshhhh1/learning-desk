@@ -1,6 +1,6 @@
 # NABH 3: NABH Chapters in Plain Language, Part 1
 
-This module walks through the four chapters that follow the patient: AAC, COP, MOM and PRE. Together they hold 118 of the 189 objective elements. For each standard you get its meaning in simple words and what you will actually see in a compliant hospital.
+This module walks through the four chapters that follow the patient: AAC (Access, Assessment and Continuity of Care), COP (Care of Patients), MOM (Management of Medication) and PRE (Patient Rights and Education). Together they hold 118 of the 189 objective elements. For each standard you get its meaning in simple words and what you will actually see in a compliant hospital.
 
 ### Chapter 1: Access, Assessment and Continuity of Care (AAC)
 
@@ -18,7 +18,7 @@ This chapter covers the patient's path from arrival to discharge, along with the
 
 ### Chapter 2: Care of Patients (COP)
 
-COP is the largest chapter, with 10 standards and 44 objective elements. It asks the hospital to give the same standard of care to every patient, guided by written procedures.
+COP (Care of Patients) is the largest chapter, with 10 standards and 44 objective elements. It asks the hospital to give the same standard of care to every patient, guided by written procedures.
 
 | Standard | In simple words | What you will see |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ COP is the largest chapter, with 10 standards and 44 objective elements. It asks
 
 ### Chapter 3: Management of Medication (MOM)
 
-MOM covers a medicine from the moment it is bought to the moment it is given. Basics 4 gave you the vocabulary.
+MOM (Management of Medication) covers a medicine from the moment it is bought to the moment it is given. Basics 4 gave you the vocabulary.
 
 | Standard | In simple words | What you will see |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ Nurses check several rights before every dose. The basic five are patient, drug,
 
 ### Chapter 4: Patient Rights and Education (PRE)
 
-PRE has only 2 standards but 17 objective elements.
+PRE (Patient Rights and Education) has only 2 standards but 17 objective elements.
 
 | Standard | In simple words | What you will see |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ Common patient rights include the right to information about the illness and tre
 
 ### What this means for your work
 
-When a hospital's records go to an insurer, much of what the insurer reads comes from these chapters: the initial assessment (AAC.3), the progress notes (AAC.4), the operation notes (COP.8), the medication chart (MOM.5), the implant stickers (MOM.7), the consent (PRE.2) and the discharge summary (AAC.7). A hospital that follows these chapters produces files that pass claim scrutiny.
+When a hospital's records go to an insurer, much of what the insurer reads comes from these chapters: the initial assessment (AAC.3, Access, Assessment and Continuity of Care), the progress notes (AAC.4, Access, Assessment and Continuity of Care), the operation notes (COP.8, Care of Patients), the medication chart (MOM.5, Management of Medication), the implant stickers (MOM.7, Management of Medication), the consent (PRE.2, Patient Rights and Education) and the discharge summary (AAC.7, Access, Assessment and Continuity of Care). A hospital that follows these chapters produces files that pass claim scrutiny.
 
 ### Glossary
 
@@ -80,7 +80,7 @@ When a hospital's records go to an insurer, much of what the insurer reads comes
 ### Check yourself
 
 1. Which chapter and standard covers the discharge summary?
-2. Name two things you would see in a hospital that complies with MOM.2.
+2. Name two things you would see in a hospital that complies with MOM.2 (Management of Medication).
 3. Under which chapter would you find the surgical safety checklist?
-4. How many standards does PRE have, and what do they cover?
+4. How many standards does PRE (Patient Rights and Education) have, and what do they cover?
 5. Why does an X-ray department need an AERB licence?

@@ -7,10 +7,10 @@ The Entry Level 2nd Edition has 10 chapters, 46 standards and 189 objective elem
 | Level | What it is | Example |
 | --- | --- | --- |
 | Chapter | A broad area of hospital work | Management of Medication (MOM) |
-| Standard | A statement of what the hospital must achieve in that area | MOM.5: Medications are administered safely |
+| Standard | A statement of what the hospital must achieve in that area | MOM.5 (Management of Medication): Medications are administered safely |
 | Objective element (OE) | A specific point the assessor checks and scores | High risk doses are checked by two staff before they are given |
 
-Codes are written as chapter, standard and letter. **MOM.5.c** means chapter MOM, standard 5, objective element c.
+Codes are written as chapter, standard and letter. **MOM.5.c** means chapter MOM (Management of Medication), standard 5, objective element c.
 
 ### The 10 chapters
 
@@ -24,13 +24,13 @@ The first five chapters are about the patient. The last five are about running t
 | 4 | Patient Rights and Education | PRE | 2 | 17 |
 | 5 | Infection Prevention and Control | IPC | 2 | 12 |
 | 6 | Patient Safety and Quality Improvement | PSQ | 2 | 8 |
-| 7 | Responsibility of Management | ROM | 4 | 12 |
+| 7 | Responsibilities of Management | ROM | 4 | 12 |
 | 8 | Facility Management and Safety | FMS | 4 | 13 |
 | 9 | Human Resource Management | HRM | 5 | 15 |
 | 10 | Information Management System | IMS | 3 | 11 |
 |  | **Total** |  | **46** | **189** |
 
-A simple way to remember the order: the patient arrives and is assessed (AAC), is treated (COP), gets medicines (MOM), has rights (PRE) and must be kept free of infection (IPC). Behind this the hospital measures safety (PSQ), is led well (ROM), has a safe building (FMS), has trained staff (HRM) and keeps proper records (IMS).
+A simple way to remember the order: the patient arrives and is assessed (AAC, Access, Assessment and Continuity of Care), is treated (COP, Care of Patients), gets medicines (MOM, Management of Medication), has rights (PRE, Patient Rights and Education) and must be kept free of infection (IPC, Infection Prevention and Control). Behind this the hospital measures safety (PSQ, Patient Safety and Quality Improvement), is led well (ROM, Responsibilities of Management), has a safe building (FMS, Facility Management and Safety), has trained staff (HRM, Human Resource Management) and keeps proper records (IMS, Information Management System).
 
 ### Core, Commitment and Excellence
 
@@ -88,16 +88,16 @@ Documents should be reviewed at least once a year. Old versions are withdrawn fr
 
 | Our task | Chapter |
 | --- | --- |
-| Admission, discharge and transfer forms | AAC |
-| Clinical SOPs, ICU, OT and emergency procedures | COP |
-| Medicine lists, LASA and high alert lists, pharmacy procedures | MOM |
-| Consent forms, patient rights display, complaint process | PRE |
-| Infection control manual, hand hygiene audits, BMW | IPC |
-| Quality indicators, incident register | PSQ |
-| Organogram, scope of services, licences | ROM |
-| Fire safety, equipment maintenance, mock drills | FMS |
-| Staff files, training calendar, job descriptions | HRM |
-| Medical record formats, record audits, confidentiality | IMS |
+| Admission, discharge and transfer forms | AAC (Access, Assessment and Continuity of Care) |
+| Clinical SOPs, ICU, OT and emergency procedures | COP (Care of Patients) |
+| Medicine lists, LASA and high alert lists, pharmacy procedures | MOM (Management of Medication) |
+| Consent forms, patient rights display, complaint process | PRE (Patient Rights and Education) |
+| Infection control manual, hand hygiene audits, BMW | IPC (Infection Prevention and Control) |
+| Quality indicators, incident register | PSQ (Patient Safety and Quality Improvement) |
+| Organogram, scope of services, licences | ROM (Responsibilities of Management) |
+| Fire safety, equipment maintenance, mock drills | FMS (Facility Management and Safety) |
+| Staff files, training calendar, job descriptions | HRM (Human Resource Management) |
+| Medical record formats, record audits, confidentiality | IMS (Information Management System) |
 
 ### Glossary
 
@@ -116,7 +116,7 @@ Documents should be reviewed at least once a year. Old versions are withdrawn fr
 ### Check yourself
 
 1. How many chapters, standards and objective elements are in the Entry Level 2nd Edition?
-2. What does the code COP.7.b refer to?
+2. What does the code COP.7.b (Care of Patients) refer to?
 3. A new 30-bed hospital applies for the first time. Which category of objective elements is checked?
 4. Name the three kinds of evidence an assessor looks for.
 5. Put these in order: record, policy, format, SOP.
