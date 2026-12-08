@@ -144,6 +144,26 @@
       "questionsPerTest": 10
     },
     {
+      "id": 20,
+      "track": "nabh",
+      "section": "nabh",
+      "part": "Connecting NABH to Your Work",
+      "title": "Filing the Application, Part 1: The Form",
+      "file": "module-20.md",
+      "published": true,
+      "questionsPerTest": 10
+    },
+    {
+      "id": 21,
+      "track": "nabh",
+      "section": "nabh",
+      "part": "Connecting NABH to Your Work",
+      "title": "Filing the Application, Part 2: The Chapter Proof",
+      "file": "module-21.md",
+      "published": true,
+      "questionsPerTest": 10
+    },
+    {
       "id": 19,
       "track": "tpa",
       "section": "tpa",

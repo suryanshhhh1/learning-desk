@@ -17,7 +17,7 @@ ROM.2 asks the hospital to run within the law, and other chapters check the lice
 | Agreement with a CBWTF (waste vendor) | Contract with an authorised facility | IPC |
 | Building completion or occupancy certificate | Local development authority or municipal body | FMS |
 | Electrical safety inspection and lift licence | State electrical inspector and lift inspector | FMS |
-| Trade or municipal licence | Municipal corporation | ROM |
+| Trade licence | Municipal corporation (Nagar Nigam) | ROM |
 | Food licence (FSSAI) for the hospital kitchen | Food safety department | IPC |
 | Labour registrations: Shops and Establishments, ESI, PF | Labour department, ESIC, EPFO | HRM |
 | Registration of every doctor and nurse | Medical council and nursing council | HRM |

@@ -52,7 +52,7 @@ Everything is in the Google Sheet, so no code changes are needed.
 - **Retakes get new questions:** each module has 30 questions in the Questions tab. Each test draws 10, choosing questions the person has not seen yet first, so the first three attempts never repeat a question.
 - **Reviewing questions after passing:** the Test questions page shows only the questions that person was asked across their attempts. Usernames listed in `seeAllQuestions` (Settings tab, comma separated) see all 30, which is meant for the Tester account.
 - **Tracks:** modules belong to a track (`"track"` in `content/modules.json`: `nabh` or `tpa`, with titles under `"tracks"`). The dashboard shows each track separately, and modules unlock one after another within their own track, so TPA Work does not wait for NABH Work.
-- **Order of tracks:** Hospital Basics comes first. NABH and TPA both open once it is finished (the first module of each has `"requires": 5` in `modules.json`). The dashboard's Next up card then offers a choice between them. Modules are numbered within their track: Basics 01-05, NABH 01-09, TPA 01-05.
+- **Order of tracks:** Hospital Basics comes first. NABH and TPA both open once it is finished (the first module of each has `"requires": 5` in `modules.json`). The dashboard's Next up card then offers a choice between them. Modules are numbered within their track: Basics 01-05, NABH 01-11, TPA 01-05.
 - **Quick checks and callouts in module text:** a fenced block starting with `` ```check `` becomes a one-question check with instant feedback (`? question`, `+ right answer`, `- wrong answer`, `= why`, `! hint after a wrong answer`). On a first read, Next waits until it is answered. A quote starting `[!compare]`, `[!myth]`, `[!loss]` or `[!win]` becomes a coloured box. The TPA modules use these, following the learning approach in the training strategy document.
 - **Turn off a user:** set `active` to `FALSE` in the **Users** tab.
 
@@ -113,6 +113,6 @@ To clear the mock data, run `localStorage.clear()` in the browser console.
 | `js/app.js` | Shared logic: module status, splitting markdown into screens |
 | `js/mock.js` | Fake backend for testing |
 | `lib/marked.min.js` | Markdown renderer (stored here, no CDN) |
-| `content/modules.json` | List of all 14 modules |
+| `content/modules.json` | List of all modules and tracks |
 | `content/module-01.md` ... | Module text |
 | `apps-script/Code.gs` | Backend, pasted into Apps Script |
